@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto — Pumas del Sur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ['"Nunito"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        'puma': {
+                            'coral': '#2A9D8F',
+                            'coral-dark': '#238B7E',
+                            'gold': '#F4B942',
+                            'gold-light': '#FFF3D6',
+                            'teal': '#E85D35',
+                            'teal-dark': '#D14E2A',
+                            'dark': '#2D3436',
+                            'text': '#444444',
+                            'muted': '#777777',
+                            'light': '#F7F7F7',
+                            'cream': '#FFFDF7',
+                            'footer': '#1E272E',
+                        }
+                    },
+                    borderRadius: { '4xl': '2rem' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; }
+        .nav-scrolled { background:rgba(255,255,255,0.97)!important; backdrop-filter:blur(12px); box-shadow:0 1px 20px rgba(0,0,0,0.08); }
+        .nav-scrolled .nav-logo-text { color:#2D3436!important; }
+        .nav-scrolled .nav-logo-sub { color:#777!important; }
+        .nav-scrolled .nav-link { color:#444!important; }
+        .nav-scrolled .nav-link:hover { color:#2A9D8F!important; }
+        .nav-scrolled #hamburger span { background:#2D3436!important; }
+        .reveal { opacity:0; transform:translateY(40px); transition: all 0.8s ease-out; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        /* Form fields */
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: #2D3436;
+            background: white;
+            transition: all 0.2s;
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #2A9D8F;
+            box-shadow: 0 0 0 3px rgba(42,157,143,0.1);
+        }
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #2D3436;
+            margin-bottom: 0.5rem;
+            font-family: 'Nunito', sans-serif;
+        }
+        .form-label .req { color: #E85D35; }
+        .form-hint {
+            font-size: 0.75rem;
+            color: #777;
+            margin-top: 0.25rem;
+        }
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg fill='%232D3436' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1.25rem;
+            padding-right: 2.5rem;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-puma-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
+                <img src="fotos/logo.png" alt="Pumas del Sur" class="w-20 h-20 rounded-2xl object-cover">
+            </div>
+            <div class="hidden sm:block">
+                <span class="nav-logo-text font-extrabold text-base leading-tight block font-heading text-white">Asociación Civil</span>
+                <span class="nav-logo-text font-black text-lg leading-tight block font-heading text-white">Pumas del Sur</span>
+            </div>
+        </a>
+        <div class="hidden lg:flex items-center gap-6">
+            <a href="index.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Inicio</a>
+            <div class="relative group">
+                <button class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors inline-flex items-center gap-1">Quiénes Somos<svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg></button>
+                <div class="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    <div class="bg-white rounded-2xl shadow-xl shadow-black/10 border border-gray-100 py-2 min-w-[220px]">
+                        <a href="proposito.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Propósito</a>
+                        <a href="historia.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Historia</a>
+                        <a href="organizacion.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Organización</a>
+                        <a href="antecedentes.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Antecedentes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="relative group">
+                <button class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors inline-flex items-center gap-1">Programas<svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg></button>
+                <div class="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    <div class="bg-white rounded-2xl shadow-xl shadow-black/10 border border-gray-100 py-2 min-w-[220px]">
+                        <a href="jardin.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Jardín Pumitas</a>
+                        <a href="casa-del-nino.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Casa del Niño</a>
+                        <a href="jovenes.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Adolescentes y Jóvenes</a>
+                        <a href="cooperativa.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Cooperativa</a>
+                    </div>
+                </div>
+            </div>
+            <a href="contacto.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Contacto</a>
+            <a href="blog.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Blog</a>
+            <a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+        </div>
+        <button id="menu-toggle" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors">
+            <div class="flex flex-col gap-1.5" id="hamburger">
+                <span class="block w-6 h-0.5 bg-white transition-all duration-300 origin-center"></span>
+                <span class="block w-6 h-0.5 bg-white transition-all duration-300"></span>
+                <span class="block w-4 h-0.5 bg-white transition-all duration-300 origin-center"></span>
+            </div>
+        </button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden fixed inset-0 top-0 bg-puma-dark -translate-x-full transition-transform duration-500 ease-out z-40">
+        <div class="flex flex-col h-full pt-24 px-8 gap-1 overflow-y-auto">
+            <a href="index.html" class="mobile-link text-lg font-extrabold text-puma-coral py-3 border-b border-white/10 font-heading">Inicio</a>
+            <p class="text-xs font-bold uppercase tracking-wider text-white/40 mt-4 mb-2">Quiénes Somos</p>
+            <a href="proposito.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Propósito</a>
+            <a href="historia.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Historia</a>
+            <a href="organizacion.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Organización</a>
+            <a href="antecedentes.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Antecedentes</a>
+            <p class="text-xs font-bold uppercase tracking-wider text-white/40 mt-4 mb-2">Programas</p>
+            <a href="jardin.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Jardín Pumitas</a>
+            <a href="casa-del-nino.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Casa del Niño</a>
+            <a href="jovenes.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Adolescentes y Jóvenes</a>
+            <a href="cooperativa.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Cooperativa</a>
+            <a href="contacto.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Contacto</a>
+            <a href="blog.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Blog</a>
+            <div class="mt-8"><a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="pt-32 pb-16 bg-gradient-to-br from-puma-cream via-white to-puma-gold-light/30 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-puma-coral/10 rounded-full blur-[100px]"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-puma-gold/10 rounded-full blur-[100px]"></div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-puma-coral/10 border border-puma-coral/20 mb-6">
+            <svg class="w-4 h-4 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span class="text-xs font-bold uppercase tracking-widest text-puma-coral">Estamos para ayudarte</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-puma-dark font-heading mb-4">Ponete en contacto</h1>
+        <p class="text-lg md:text-xl text-puma-muted max-w-2xl leading-relaxed">¿Tenés una consulta, querés sumarte como voluntario o buscás colaborar con nosotros? Estamos para escucharte. Completá el formulario y te responderemos a la brevedad.</p>
+    </div>
+</section>
+
+<!-- INFO + FORM -->
+<section class="py-16 lg:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-5 gap-12">
+
+            <!-- COLUMNA IZQUIERDA: Info de contacto -->
+            <div class="lg:col-span-2 space-y-8">
+
+                <!-- Ubicación -->
+                <div class="bg-puma-cream rounded-3xl p-6 border border-puma-gold-light/40">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-puma-coral/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-puma-dark font-heading mb-1">Ubicación</h3>
+                            <p class="text-sm text-puma-text leading-relaxed">12 de Octubre 1874<br>Banfield, Provincia de Buenos Aires</p>
+                            <a href="https://www.google.com/maps/place/Av.+12+de+Octubre+1874,+B1828+Banfield,+Provincia+de+Buenos+Aires,+Argentina/@-34.733754,-58.428236,15z/data=!4m6!3m5!1s0x95bccd99dbbe3845:0xa3d9bcab7cfdd22a!8m2!3d-34.733754!4d-58.428236!16s%2Fg%2F11h4fj0l63?hl=en" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-sm font-bold text-puma-coral hover:text-puma-coral-dark transition-colors mt-2">
+                                Ver en Google Maps
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teléfonos -->
+                <div class="bg-puma-cream rounded-3xl p-6 border border-puma-gold-light/40">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-puma-gold/15 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-puma-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-puma-dark font-heading mb-1">Teléfonos</h3>
+                            <div class="space-y-1 text-sm text-puma-text">
+                                <p><span class="font-bold">Jardín:</span> <a href="tel:+541121138474" class="hover:text-puma-coral transition-colors">2113-8474</a></p>
+                                <p><span class="font-bold">Pumas:</span> <a href="tel:+541120856105" class="hover:text-puma-coral transition-colors">2085-6105</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Redes sociales -->
+                <div class="bg-puma-cream rounded-3xl p-6 border border-puma-gold-light/40">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-puma-teal/10 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-puma-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-extrabold text-puma-dark font-heading mb-2">Redes sociales</h3>
+                            <div class="flex flex-col gap-2 text-sm">
+                                <a href="https://www.facebook.com/AsociacionCivilPumasdelSur" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-puma-text hover:text-puma-coral transition-colors">
+                                    <svg class="w-4 h-4 text-puma-coral" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                    /AsociacionCivilPumasdelSur
+                                </a>
+                                <a href="https://www.instagram.com/pumassur" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-puma-text hover:text-puma-coral transition-colors">
+                                    <svg class="w-4 h-4 text-puma-coral" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                                    @pumassur
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mapa -->
+                <div class="rounded-3xl overflow-hidden border border-gray-200 shadow-lg">
+                    <iframe
+                        src="https://www.google.com/maps?q=Av.+12+de+Octubre+1874,+B1828+Banfield,+Provincia+de+Buenos+Aires,+Argentina&output=embed"
+                        width="100%" height="280" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: Formulario -->
+            <div class="lg:col-span-3">
+                <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-8 lg:p-10">
+
+                    <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-2">Envianos tu consulta</h2>
+                    <p class="text-sm text-puma-muted mb-8">Los campos con <span class="text-puma-teal font-bold">*</span> son obligatorios.</p>
+
+                    <!-- AVISO: Este formulario es una demostración estática.
+                         En WordPress, reemplazar todo el bloque <form> por el shortcode
+                         de Contact Form 7 (ver instrucciones). -->
+                    <form id="contact-form" class="space-y-5" onsubmit="event.preventDefault(); alert('Esta es una versión de demostración. En WordPress, este formulario se reemplaza por el shortcode de Contact Form 7.');">
+
+                        <!-- MOTIVO DE CONSULTA -->
+                        <div>
+                            <label class="form-label" for="motivo">
+                                Colocar motivo de consulta <span class="req">*</span>
+                            </label>
+                            <input type="text" id="motivo" name="motivo" class="form-input" placeholder="Ej: Quiero ser madrina, información sobre el jardín, etc." required>
+                            <p class="form-hint">Tu mensaje llegará a <strong>info@pumasdelsur.org.ar</strong>, nuestro correo principal de contacto.</p>
+                        </div>
+
+                        <!-- NOMBRE + APELLIDO -->
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="form-label" for="nombre">Nombre <span class="req">*</span></label>
+                                <input type="text" id="nombre" name="nombre" class="form-input" placeholder="Tu nombre" required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="apellido">Apellido <span class="req">*</span></label>
+                                <input type="text" id="apellido" name="apellido" class="form-input" placeholder="Tu apellido" required>
+                            </div>
+                        </div>
+
+                        <!-- EMAIL + TELÉFONO -->
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="form-label" for="email">Email <span class="req">*</span></label>
+                                <input type="email" id="email" name="email" class="form-input" placeholder="tu@email.com" required>
+                            </div>
+                            <div>
+                                <label class="form-label" for="telefono">Teléfono</label>
+                                <input type="tel" id="telefono" name="telefono" class="form-input" placeholder="(opcional)">
+                            </div>
+                        </div>
+
+                        <!-- ORGANIZACIÓN -->
+                        <div>
+                            <label class="form-label" for="organizacion">Organización / Empresa</label>
+                            <input type="text" id="organizacion" name="organizacion" class="form-input" placeholder="(opcional) si representás una organización">
+                        </div>
+
+                        <!-- ASUNTO -->
+                        <div>
+                            <label class="form-label" for="asunto">Asunto <span class="req">*</span></label>
+                            <input type="text" id="asunto" name="asunto" class="form-input" placeholder="Breve resumen de tu consulta" required>
+                        </div>
+
+                        <!-- MENSAJE -->
+                        <div>
+                            <label class="form-label" for="mensaje">Mensaje <span class="req">*</span></label>
+                            <textarea id="mensaje" name="mensaje" rows="5" class="form-textarea" placeholder="Contanos en qué podemos ayudarte…" required></textarea>
+                        </div>
+
+                        <!-- NEWSLETTER OPT-IN -->
+                        <div class="flex items-start gap-3 bg-puma-cream rounded-2xl p-4">
+                            <input type="checkbox" id="newsletter" name="newsletter" class="mt-1 w-4 h-4 rounded border-gray-300 text-puma-coral focus:ring-puma-coral">
+                            <label for="newsletter" class="text-sm text-puma-text leading-relaxed cursor-pointer">
+                                Quiero recibir el newsletter de Pumas del Sur con novedades, actividades y formas de colaborar.
+                            </label>
+                        </div>
+
+                        <!-- SUBMIT -->
+                        <div class="pt-2">
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">
+                                Enviar consulta
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                            </button>
+                        </div>
+
+                        <p class="text-xs text-puma-muted text-center sm:text-left pt-2">
+                            Al enviar este formulario, aceptás que Pumas del Sur procese tus datos con el único fin de responder tu consulta.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-puma-footer pt-16 pb-8">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="fotos/logo.png" alt="Pumas del Sur" class="w-11 h-11 rounded-2xl object-cover">
+                    <div><span class="text-white font-extrabold text-sm block font-heading">Pumas del Sur</span><span class="text-gray-500 text-[10px] font-semibold uppercase tracking-wider">Asociación Civil</span></div>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed">Centro de Ayuda Integral a la Niñez y Adolescencia. Banfield, Buenos Aires.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Páginas</h4>
+                <div class="space-y-2.5">
+                    <a href="proposito.html" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Propósito</a>
+                    <a href="historia.html" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Historia</a>
+                    <a href="organizacion.html" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Organización</a>
+                    <a href="antecedentes.html" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Antecedentes</a>
+                    <a href="blog.html" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Blog</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Colaborar</h4>
+                <div class="space-y-2.5">
+                    <a href="contacto.html" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Contacto</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Contacto</h4>
+                <div class="space-y-2.5 text-sm text-gray-500">
+                    <p>12 de Octubre 1874, Banfield</p>
+                    <p><span class="font-bold">Jardín:</span> 2113-8474</p>
+                    <p><span class="font-bold">Pumas:</span> 2085-6105</p>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-gray-600">© 2025 Asociación Civil Pumas del Sur. Todos los derechos reservados.</p>
+            <div class="flex items-center gap-3">
+                <a href="https://www.facebook.com/AsociacionCivilPumasdelSur" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-puma-coral hover:text-white transition-all" aria-label="Facebook">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/pumassur" target="_blank" rel="noopener" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-puma-coral hover:text-white transition-all" aria-label="Instagram">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// === Navbar scroll effect ===
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) navbar.classList.add('nav-scrolled');
+    else navbar.classList.remove('nav-scrolled');
+});
+
+// === Mobile menu ===
+const menuToggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const hamburger = document.getElementById('hamburger');
+let menuOpen = false;
+
+menuToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+        mobileMenu.style.transform = 'translateX(0)';
+        hamburger.children[0].style.transform = 'rotate(45deg) translateY(6px)';
+        hamburger.children[1].style.opacity = '0';
+        hamburger.children[2].style.transform = 'rotate(-45deg) translateY(-6px)';
+        hamburger.children[2].style.width = '1.5rem';
+    } else {
+        mobileMenu.style.transform = '';
+        hamburger.children[0].style.transform = '';
+        hamburger.children[1].style.opacity = '';
+        hamburger.children[2].style.transform = '';
+        hamburger.children[2].style.width = '';
+    }
+});
+
+document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.style.transform = '';
+        hamburger.children[0].style.transform = '';
+        hamburger.children[1].style.opacity = '';
+        hamburger.children[2].style.transform = '';
+        hamburger.children[2].style.width = '';
+    });
+});
+
+// === Scroll reveal ===
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+</script>
+
+
+<!-- BOTÓN FLOTANTE DONAR (estilo Fundación Pupi) -->
+<style>
+  .donar-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.5rem;
+    background: #E85D35;
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 9999px;
+    box-shadow: 0 10px 30px rgba(232,93,53,0.4), 0 4px 12px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    border: none;
+  }
+  .donar-fab:hover {
+    background: #D14E2A;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(232,93,53,0.5), 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .donar-fab svg { transition: transform 0.3s; }
+  .donar-fab:hover svg { transform: scale(1.15); }
+  .donar-fab.open { background: #D14E2A; }
+
+  .donar-panel {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    z-index: 61;
+    width: 340px;
+    max-width: calc(100vw - 48px);
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.2), 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .donar-panel.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+  }
+  .donar-panel-header {
+    background: linear-gradient(135deg, #E85D35 0%, #D14E2A 100%);
+    color: white;
+    padding: 1.5rem 1.25rem 1rem;
+    text-align: center;
+  }
+  .donar-panel-header h3 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    margin: 0;
+  }
+  .donar-panel-header p {
+    font-size: 0.75rem;
+    opacity: 0.9;
+    margin: 0.25rem 0 0;
+  }
+  .donar-panel-body {
+    padding: 1.25rem;
+  }
+  .donar-panel-section-title {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0 0 0.75rem;
+    text-align: center;
+  }
+  .donar-amounts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .donar-amount-btn {
+    padding: 0.75rem 0.25rem;
+    background: #FFFDF7;
+    border: 2px solid #F4B942;
+    color: #2D3436;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .donar-amount-btn:hover {
+    background: #F4B942;
+    color: white;
+    transform: translateY(-2px);
+  }
+  .donar-amount-btn.unique {
+    grid-column: span 3;
+    background: #2A9D8F;
+    color: white;
+    border-color: #238B7E;
+  }
+  .donar-amount-btn.unique:hover {
+    background: #238B7E;
+  }
+  .donar-panel-footer {
+    padding: 0 1.25rem 1.25rem;
+    text-align: center;
+  }
+  .donar-panel-footer a.contact-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: #2A9D8F;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .donar-panel-footer a.contact-link:hover { color: #238B7E; }
+  .donar-panel-mp {
+    margin-top: 0.75rem;
+    font-size: 0.65rem;
+    color: #999;
+    text-align: center;
+  }
+  .donar-panel-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 32px;
+    height: 32px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+  .donar-panel-close:hover { background: rgba(255,255,255,0.3); }
+  @media (max-width: 480px) {
+    .donar-fab { bottom: 16px; right: 16px; padding: 0.75rem 1.25rem; font-size: 0.875rem; }
+    .donar-panel { right: 16px; bottom: 76px; }
+  }
+</style>
+
+<button id="donar-fab" class="donar-fab" onclick="toggleDonarPanel()" aria-label="Donar">
+  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+  <span>Donar</span>
+</button>
+
+<div id="donar-panel" class="donar-panel" role="dialog" aria-label="Panel de donación">
+  <div class="donar-panel-header">
+    <button class="donar-panel-close" onclick="toggleDonarPanel()" aria-label="Cerrar">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <h3>Doná a Pumas del Sur</h3>
+    <p>Tu aporte transforma vidas</p>
+  </div>
+  <div class="donar-panel-body">
+    <p class="donar-panel-section-title">Donación Mensual</p>
+    <div class="donar-amounts">
+      <button class="donar-amount-btn" data-amount="5000" data-type="mensual">$5.000</button>
+      <button class="donar-amount-btn" data-amount="10000" data-type="mensual">$10.000</button>
+      <button class="donar-amount-btn" data-amount="15000" data-type="mensual">$15.000</button>
+    </div>
+    <p class="donar-panel-section-title">Donación Única</p>
+    <button class="donar-amount-btn unique" data-amount="custom" data-type="unica">Donar monto personalizado</button>
+  </div>
+  <div class="donar-panel-footer">
+    <a href="contacto.html" class="contact-link">¿Querés que te contactemos? Escribinos</a>
+    <p class="donar-panel-mp">Pago seguro procesado por Mercado Pago</p>
+  </div>
+</div>
+
+<script>
+(function() {
+  const fab = document.getElementById('donar-fab');
+  const panel = document.getElementById('donar-panel');
+
+  window.toggleDonarPanel = function() {
+    const isOpen = panel.classList.toggle('open');
+    fab.classList.toggle('open', isOpen);
+  };
+
+  // Cerrar al hacer clic fuera
+  document.addEventListener('click', function(e) {
+    if (!panel.contains(e.target) && !fab.contains(e.target)) {
+      panel.classList.remove('open');
+      fab.classList.remove('open');
+    }
+  });
+
+  // Cerrar con ESC
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      panel.classList.remove('open');
+      fab.classList.remove('open');
+    }
+  });
+
+  // Manejar clics en los botones de monto
+  document.querySelectorAll('.donar-amount-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const amount = this.dataset.amount;
+      const type = this.dataset.type;
+      // Aquí iría la redirección a Mercado Pago o el formulario de donación
+      // Por ahora, mostramos una alerta
+      if (amount === 'custom') {
+        alert('Acá se abriría el formulario completo de donación (migrar a Mercado Pago).');
+      } else {
+        alert('Donación ' + type + ' de $' + amount + '.\n\nAcá se abriría Mercado Pago para procesar el pago.');
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

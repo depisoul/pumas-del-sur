@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organización — Pumas del Sur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ['"Nunito"', 'sans-serif'],
+                        'body': ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        'puma': {
+                            'coral': '#2A9D8F',
+                            'coral-dark': '#238B7E',
+                            'gold': '#F4B942',
+                            'gold-light': '#FFF3D6',
+                            'teal': '#E85D35',
+                            'teal-dark': '#D14E2A',
+                            'dark': '#2D3436',
+                            'text': '#444444',
+                            'muted': '#777777',
+                            'light': '#F7F7F7',
+                            'cream': '#FFFDF7',
+                            'footer': '#1E272E',
+                        }
+                    },
+                    borderRadius: { '4xl': '2rem' }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; }
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(30,39,46,0.80) 0%, rgba(30,39,46,0.45) 45%, rgba(42,157,143,0.15) 100%),
+            url('fotos/logo.png') center/cover no-repeat;
+        }
+        @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes fadeInRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+        @keyframes scroll-feed { 0% { transform:translateY(0); } 100% { transform:translateY(-50%); } }
+        .anim-up { animation: fadeInUp 0.8s ease-out forwards; opacity:0; }
+        .anim-right { animation: fadeInRight 0.8s ease-out forwards; opacity:0; }
+        .d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.4s}.d5{animation-delay:.5s}.d7{animation-delay:.7s}
+        .feed-scroll { animation: scroll-feed 14s linear infinite; }
+        .feed-scroll:hover { animation-play-state: paused; }
+        .text-gradient { background:linear-gradient(135deg,#2A9D8F 0%,#F4B942 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .glass { background:rgba(255,255,255,0.95); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+        .card-lift { transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
+        .card-lift:hover { transform:translateY(-8px); box-shadow:0 20px 60px rgba(0,0,0,0.12); }
+        .page-divider { border-top:2px dashed #e0e0e0; margin:0; padding:2rem 0; text-align:center; }
+        .page-divider span { background:white; padding:0 1rem; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#aaa; }
+        ::-webkit-scrollbar { width:8px; } ::-webkit-scrollbar-track { background:#f1f1f1; } ::-webkit-scrollbar-thumb { background:#2A9D8F; border-radius:4px; }
+        .reveal { opacity:0; transform:translateY(40px); transition: all 0.8s ease-out; }
+        .reveal.visible { opacity:1; transform:translateY(0); }
+        .pillar-icon { transition:all 0.3s ease; }
+        .group:hover .pillar-icon { transform:scale(1.1) rotate(-5deg); }
+        .donate-amount.selected { border-color:#2A9D8F!important; background:rgba(42,157,143,0.08)!important; color:#2A9D8F!important; }
+        .nav-scrolled { background:rgba(255,255,255,0.97)!important; backdrop-filter:blur(12px); box-shadow:0 1px 20px rgba(0,0,0,0.08); }
+        .nav-scrolled .nav-logo-text { color:#2D3436!important; }
+        .nav-scrolled .nav-logo-sub { color:#777!important; }
+        .nav-scrolled .nav-link { color:#444!important; }
+        .nav-scrolled .nav-link:hover { color:#2A9D8F!important; }
+        .nav-scrolled #hamburger span { background:#2D3436!important; }
+
+        /* === Dark Donation Form === */
+        .amount-btn { background:transparent; border:none; border-right:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.7); cursor:pointer; font-family:'Nunito',sans-serif; }
+        .amount-btn:last-child { border-right:none; }
+        .amount-btn:hover { background:rgba(255,255,255,0.05); color:white; }
+        .amount-btn.active { background:#2A9D8F; color:white; }
+        select option { background:#2D3436; color:white; }
+        input[type="date"]::-webkit-calendar-picker-indicator { filter:invert(1); cursor:pointer; }
+        .form-input-dark::placeholder { color:rgba(255,255,255,0.3); }
+
+        /* === Childhood Floating Elements === */
+        @keyframes childFloat1{0%,100%{transform:translate(0,0) rotate(0deg)}20%{transform:translate(10px,-18px) rotate(12deg)}50%{transform:translate(-8px,-35px) rotate(-8deg)}80%{transform:translate(12px,-15px) rotate(15deg)}}
+        @keyframes childFloat2{0%,100%{transform:translate(0,0) rotate(0deg)}25%{transform:translate(-15px,-22px) rotate(-14deg)}50%{transform:translate(8px,-40px) rotate(10deg)}75%{transform:translate(-10px,-12px) rotate(-12deg)}}
+        @keyframes childFloat3{0%,100%{transform:translate(0,0) rotate(0deg) scale(1)}30%{transform:translate(6px,-25px) rotate(20deg) scale(1.15)}70%{transform:translate(-4px,-15px) rotate(-10deg) scale(1.05)}}
+        @keyframes childFloat4{0%,100%{transform:translate(0,0) rotate(0deg)}33%{transform:translate(-14px,-20px) rotate(-18deg)}66%{transform:translate(10px,-32px) rotate(14deg)}}
+        @keyframes childFloat5{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(8px,-28px) scale(1.1) rotate(8deg)}50%{transform:translate(-12px,-42px) scale(0.95) rotate(-12deg)}75%{transform:translate(5px,-18px) scale(1.08) rotate(5deg)}}
+        @keyframes childFloat6{0%,100%{transform:translate(0,0) rotate(5deg)}20%{transform:translate(-10px,-15px) rotate(-15deg)}40%{transform:translate(14px,-30px) rotate(20deg)}60%{transform:translate(-6px,-38px) rotate(-10deg)}80%{transform:translate(8px,-10px) rotate(8deg)}}
+        @keyframes childFloat7{0%,100%{transform:translate(0,0)}30%{transform:translate(12px,-20px) rotate(10deg)}60%{transform:translate(-8px,-35px) rotate(-15deg)}}
+        @keyframes childFloat8{0%,100%{transform:translate(0,0) scale(1) rotate(0deg)}50%{transform:translate(-6px,-30px) scale(1.12) rotate(18deg)}}
+        25%{transform:translate(8px,-28px) scale(1.1) rotate(8deg)}50%{transform:translate(-12px,-42px) scale(0.95) rotate(-12deg)}75%{transform:translate(5px,-18px) scale(1.08) rotate(5deg)}}
+        20%{transform:translate(-10px,-15px) rotate(-15deg)}40%{transform:translate(14px,-30px) rotate(20deg)}60%{transform:translate(-6px,-38px) rotate(-10deg)}80%{transform:translate(8px,-10px) rotate(8deg)}}
+        30%{transform:translate(12px,-20px) rotate(10deg)}60%{transform:translate(-8px,-35px) rotate(-15deg)}}
+        50%{transform:translate(-6px,-30px) scale(1.12) rotate(18deg)}}33%{transform:translate(-10px,-14px)}66%{transform:translate(7px,-22px)}}
+        .childhood-bg{position:relative;overflow:hidden}
+        </style>
+</head>
+<body class="bg-white text-puma-dark antialiased overflow-x-hidden">
+
+
+<body>
+
+<body>
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-puma-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
+                <img src="fotos/logo.png" alt="Pumas del Sur" class="w-20 h-20 rounded-2xl object-cover">
+            </div>
+            <div class="hidden sm:block">
+                <span class="nav-logo-text font-extrabold text-base leading-tight block font-heading text-white">Asociación Civil</span>
+                <span class="nav-logo-text font-black text-lg leading-tight block font-heading text-white">Pumas del Sur</span>
+            </div>
+        </a>
+        <div class="hidden lg:flex items-center gap-6">
+            <a href="index.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Inicio</a>
+            <div class="relative group">
+                <button class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors inline-flex items-center gap-1">Quiénes Somos<svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg></button>
+                <div class="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    <div class="bg-white rounded-2xl shadow-xl shadow-black/10 border border-gray-100 py-2 min-w-[220px]">
+                        <a href="proposito.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Propósito</a>
+                        <a href="historia.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Historia</a>
+                        <a href="organizacion.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Organización</a>
+                        <a href="antecedentes.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Antecedentes</a>
+                    </div>
+                </div>
+            </div>
+            <div class="relative group">
+                <button class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors inline-flex items-center gap-1">Programas<svg class="w-3.5 h-3.5 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg></button>
+                <div class="absolute top-full left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                    <div class="bg-white rounded-2xl shadow-xl shadow-black/10 border border-gray-100 py-2 min-w-[220px]">
+                        <a href="jardin.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Jardín Pumitas</a>
+                        <a href="casa-del-nino.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Casa del Niño</a>
+                        <a href="jovenes.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Adolescentes y Jóvenes</a>
+                        <a href="cooperativa.html" class="block px-5 py-2.5 text-sm text-puma-text hover:text-puma-coral hover:bg-puma-gold-light/50 transition-colors rounded-lg mx-1">Cooperativa</a>
+                    </div>
+                </div>
+            </div>
+            <a href="contacto.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Contacto</a>
+            <a href="blog.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Blog</a>
+            <a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+        </div>
+        <button id="menu-toggle" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors">
+            <div class="flex flex-col gap-1.5" id="hamburger">
+                <span class="block w-6 h-0.5 bg-white transition-all duration-300 origin-center"></span>
+                <span class="block w-6 h-0.5 bg-white transition-all duration-300"></span>
+                <span class="block w-4 h-0.5 bg-white transition-all duration-300 origin-center"></span>
+            </div>
+        </button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden fixed inset-0 top-0 bg-puma-dark -translate-x-full transition-transform duration-500 ease-out z-40">
+        <div class="flex flex-col h-full pt-24 px-8 gap-1 overflow-y-auto">
+            <a href="index.html" class="mobile-link text-lg font-extrabold text-puma-coral py-3 border-b border-white/10 font-heading">Inicio</a>
+            <p class="text-xs font-bold uppercase tracking-wider text-white/40 mt-4 mb-2">Quiénes Somos</p>
+            <a href="proposito.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Propósito</a>
+            <a href="historia.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Historia</a>
+            <a href="organizacion.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Organización</a>
+            <a href="antecedentes.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Antecedentes</a>
+            <p class="text-xs font-bold uppercase tracking-wider text-white/40 mt-4 mb-2">Programas</p>
+            <a href="jardin.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Jardín Pumitas</a>
+            <a href="casa-del-nino.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Casa del Niño</a>
+            <a href="jovenes.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Adolescentes y Jóvenes</a>
+            <a href="cooperativa.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Cooperativa</a>
+            <a href="contacto.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Contacto</a>
+            <a href="blog.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Blog</a>
+            <div class="mt-8"><a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
+        </div>
+    </div>
+</nav>
+<section id="page-organizacion" class="pt-32 pb-20 bg-white childhood-bg relative overflow-hidden">
+<!-- Floating childhood elements -->
+<div style="position:absolute;top:8%;left:5%;z-index:0;pointer-events:none;opacity:0.38;animation:childFloat1 8s ease-in-out infinite;animation-delay:0s;filter:drop-shadow(1px 2px 2px rgba(42,157,143,0.3)) drop-shadow(2px 4px 4px rgba(42,157,143,0.15)) drop-shadow(0 0 6px rgba(42,157,143,0.1))">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#2A9D8F"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+</div>
+<div style="position:absolute;top:14%;right:7%;z-index:0;pointer-events:none;opacity:0.32;animation:childFloat5 8s ease-in-out infinite;animation-delay:-2s;filter:drop-shadow(1px 2px 2px rgba(244,185,66,0.3)) drop-shadow(2px 4px 4px rgba(244,185,66,0.15)) drop-shadow(0 0 6px rgba(244,185,66,0.1))">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="#F4B942"><circle cx="12" cy="12" r="10"/></svg>
+</div>
+<div style="position:absolute;top:20%;left:78%;z-index:0;pointer-events:none;opacity:0.35;animation:childFloat2 13s ease-in-out infinite;animation-delay:-5s;filter:drop-shadow(1px 2px 2px rgba(42,157,143,0.3)) drop-shadow(2px 4px 4px rgba(42,157,143,0.15)) drop-shadow(0 0 6px rgba(42,157,143,0.1))">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#2A9D8F"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+</div>
+<div style="position:absolute;top:28%;left:15%;z-index:0;pointer-events:none;opacity:0.33;animation:childFloat6 10s ease-in-out infinite;animation-delay:-3s;filter:drop-shadow(1px 2px 2px rgba(232,93,53,0.3)) drop-shadow(2px 4px 4px rgba(232,93,53,0.15)) drop-shadow(0 0 6px rgba(232,93,53,0.1))">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="#E85D35"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+</div>
+<div style="position:absolute;top:36%;right:12%;z-index:0;pointer-events:none;opacity:0.3;animation:childFloat3 10s ease-in-out infinite;animation-delay:-7s;filter:drop-shadow(1px 2px 2px rgba(244,185,66,0.3)) drop-shadow(2px 4px 4px rgba(244,185,66,0.15)) drop-shadow(0 0 6px rgba(244,185,66,0.1))">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="#F4B942"><rect x="10" y="4" width="4" height="16" rx="2"/><rect x="4" y="10" width="16" height="4" rx="2"/></svg>
+</div>
+<div style="position:absolute;top:44%;left:45%;z-index:0;pointer-events:none;opacity:0.34;animation:childFloat4 14s ease-in-out infinite;animation-delay:-1s;filter:drop-shadow(1px 2px 2px rgba(42,157,143,0.3)) drop-shadow(2px 4px 4px rgba(42,157,143,0.15)) drop-shadow(0 0 6px rgba(42,157,143,0.1))">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="#2A9D8F"><path d="M12 3L2 21h20L12 3z"/></svg>
+</div>
+<div style="position:absolute;top:52%;left:8%;z-index:0;pointer-events:none;opacity:0.28;animation:childFloat7 13s ease-in-out infinite;animation-delay:-4s;filter:drop-shadow(1px 2px 2px rgba(244,185,66,0.3)) drop-shadow(2px 4px 4px rgba(244,185,66,0.15)) drop-shadow(0 0 6px rgba(244,185,66,0.1))">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="#F4B942"><circle cx="12" cy="12" r="10"/></svg>
+</div>
+<div style="position:absolute;top:58%;right:20%;z-index:0;pointer-events:none;opacity:0.3;animation:childFloat8 12s ease-in-out infinite;animation-delay:-6s;filter:drop-shadow(1px 2px 2px rgba(232,93,53,0.3)) drop-shadow(2px 4px 4px rgba(232,93,53,0.15)) drop-shadow(0 0 6px rgba(232,93,53,0.1))">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="#E85D35"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+</div>
+<div style="position:absolute;top:66%;left:65%;z-index:0;pointer-events:none;opacity:0.32;animation:childFloat1 8s ease-in-out infinite;animation-delay:-8s;filter:drop-shadow(1px 2px 2px rgba(42,157,143,0.3)) drop-shadow(2px 4px 4px rgba(42,157,143,0.15)) drop-shadow(0 0 6px rgba(42,157,143,0.1))">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="#2A9D8F"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+</div>
+<div style="position:absolute;top:74%;left:25%;z-index:0;pointer-events:none;opacity:0.28;animation:childFloat6 10s ease-in-out infinite;animation-delay:-4s;filter:drop-shadow(1px 2px 2px rgba(244,185,66,0.3)) drop-shadow(2px 4px 4px rgba(244,185,66,0.15)) drop-shadow(0 0 6px rgba(244,185,66,0.1))">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="#F4B942"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+</div>
+<div style="position:absolute;top:82%;right:8%;z-index:0;pointer-events:none;opacity:0.26;animation:childFloat4 14s ease-in-out infinite;animation-delay:-3s;filter:drop-shadow(1px 2px 2px rgba(42,157,143,0.3)) drop-shadow(2px 4px 4px rgba(42,157,143,0.15)) drop-shadow(0 0 6px rgba(42,157,143,0.1))">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="#2A9D8F"><path d="M12 3L2 21h20L12 3z"/></svg>
+</div>
+<div style="position:absolute;top:90%;left:50%;z-index:0;pointer-events:none;opacity:0.3;animation:childFloat3 10s ease-in-out infinite;animation-delay:-1s;filter:drop-shadow(1px 2px 2px rgba(232,93,53,0.3)) drop-shadow(2px 4px 4px rgba(232,93,53,0.15)) drop-shadow(0 0 6px rgba(232,93,53,0.1))">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="#E85D35"><circle cx="12" cy="12" r="10"/></svg>
+</div>
+
+    <div class="bg-gradient-to-b from-puma-cream to-white pt-20 pb-16">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-puma-coral/10 border border-puma-coral/20 mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-puma-coral">Cómo trabajamos</span>
+            </span>
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-puma-dark font-heading mb-4">Organización</h1>
+            <p class="text-lg text-puma-muted max-w-2xl mx-auto">Conocé las diferentes áreas que hacen posible nuestro trabajo diario.</p>
+        </div>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 py-12">
+        <div class="prose prose-lg max-w-none text-puma-text leading-relaxed space-y-5">
+            <p>La <strong>organización</strong> dentro de la asociación se da en forma de <strong>tres ramas principales</strong>. Estas ramas hacen de la asociación parte de los <strong>3 pilares de asistencia</strong> para los niños, preadolescentes y jóvenes.</p>
+            <p class="text-sm text-puma-muted italic">Aclaración: abajo está cada sección que sería cada una de las áreas que conforman a la asociación en sí.</p>
+        </div>
+    </div>
+
+    <!-- CÓMO NOS ORGANIZAMOS -->
+    <div class="max-w-5xl mx-auto px-6 py-8">
+        <div class="bg-puma-cream rounded-3xl p-8 md:p-12 border border-puma-gold-light/40 reveal">
+            <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-4">Cómo nos organizamos</h2>
+            <p class="text-base text-puma-text leading-relaxed mb-6">Nuestra asociación civil se gestiona a través de una <strong>Comisión Directiva</strong>, un equipo comprometido que traza el rumbo estratégico y vela por la <strong>transparencia institucional</strong>.</p>
+            <p class="text-base text-puma-text leading-relaxed">La ejecución diaria y el funcionamiento operativo de los programas están a cargo de un equipo de <strong>directores y coordinadores</strong>. Cada uno de ellos lidera áreas especializadas con un objetivo común: <strong>potenciar el impacto en nuestra comunidad</strong>.</p>
+        </div>
+    </div>
+
+    <!-- ÁREAS DE TRABAJO -->
+    <div class="max-w-5xl mx-auto px-6 py-8">
+            <!-- LAS TRES ÁREAS -->
+    <div class="max-w-5xl mx-auto px-6 py-8">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-2">Las tres áreas</h2>
+            <p class="text-sm text-puma-muted">Cada área está pensada para acompañar las distintas etapas de la niñez y la adolescencia.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <!-- Jardín -->
+            <a href="jardin.html" class="group bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-coral/30 hover:shadow-lg transition-all reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-coral/10 flex items-center justify-center mb-5">
+                    <svg class="w-7 h-7 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/></svg>
+                </div>
+                <h3 class="text-lg font-extrabold text-puma-dark font-heading mb-2 group-hover:text-puma-coral transition-colors">Jardín</h3>
+                <p class="text-sm text-puma-muted leading-relaxed">Niños de 3 a 5 años. Educación inicial integral.</p>
+            </a>
+
+            <!-- Casa del Niño -->
+            <a href="casa-del-nino.html" class="group bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-teal/30 hover:shadow-lg transition-all reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-teal/10 flex items-center justify-center mb-5">
+                    <svg class="w-7 h-7 text-puma-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </div>
+                <h3 class="text-lg font-extrabold text-puma-dark font-heading mb-2 group-hover:text-puma-teal transition-colors">Casa del Niño</h3>
+                <p class="text-sm text-puma-muted leading-relaxed">Chicas y chicos de 6 a 13 años en contraturno escolar.</p>
+            </a>
+
+            <!-- Jóvenes -->
+            <a href="jovenes.html" class="group bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-gold/50 hover:shadow-lg transition-all reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-gold/20 flex items-center justify-center mb-5">
+                    <svg class="w-7 h-7 text-puma-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3 class="text-lg font-extrabold text-puma-dark font-heading mb-2 group-hover:text-puma-gold transition-colors">Jóvenes</h3>
+                <p class="text-sm text-puma-muted leading-relaxed">Adolescentes de 14 a 18 años con talleres y actividades.</p>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- DESCRIPCIÓN LARGA DEL JARDÍN PUMITAS -->
+    <div class="max-w-5xl mx-auto px-6 py-12">
+        <div class="bg-puma-cream rounded-3xl p-8 md:p-12 border border-puma-gold-light/40 reveal">
+            <div class="text-center mb-8">
+                <div class="text-4xl mb-3">🐾</div>
+                <h2 class="text-3xl md:text-4xl font-black text-puma-dark font-heading mb-3">Bienvenidos a Jardín de Infantes Pumitas</h2>
+                <p class="text-lg text-puma-muted">Un espacio cálido, seguro y estimulante pensado para el crecimiento feliz de tus hijos.</p>
+            </div>
+
+            <div class="prose prose-lg max-w-none text-puma-text leading-relaxed space-y-6">
+                <p>En <strong>Jardín de Infantes Pumitas</strong> nos enorgullece acompañar a las infancias y a sus familias en sus primeros pasos escolares. Brindamos un entorno donde el <strong>afecto de nuestras docentes</strong> y el cuidado de cada detalle hacen que los niños se sientan como en casa.</p>
+            </div>
+
+            <!-- 🏢 Nuestra Propuesta Pedagógica y Salas -->
+            <div class="mt-10">
+                <h3 class="text-xl md:text-2xl font-black text-puma-dark font-heading mb-4">🏢 Nuestra Propuesta Pedagógica y Salas</h3>
+                <p class="text-base text-puma-text leading-relaxed mb-4">Contamos con <strong>7 salas distribuidas en dos turnos</strong> (mañana y tarde), adaptadas a las necesidades de cada etapa del desarrollo:</p>
+                <ul class="grid sm:grid-cols-2 gap-2 text-sm text-puma-text not-prose">
+                    <li class="flex items-center gap-2"><span class="text-puma-coral">●</span> Salas de 3 años (2 salas)</li>
+                    <li class="flex items-center gap-2"><span class="text-puma-coral">●</span> Salas de 4 años (2 salas)</li>
+                    <li class="flex items-center gap-2"><span class="text-puma-coral">●</span> Salas de 5 años (2 salas)</li>
+                    <li class="flex items-center gap-2"><span class="text-puma-coral">●</span> Multisala de 4 y 5 años (turno mañana)</li>
+                </ul>
+            </div>
+
+            <!-- 🎨 Talleres y Actividades Especiales -->
+            <div class="mt-10">
+                <h3 class="text-xl md:text-2xl font-black text-puma-dark font-heading mb-4">🎨 Talleres y Actividades Especiales</h3>
+                <p class="text-base text-puma-text leading-relaxed mb-4">Crecemos a través del juego, la exploración y el aprendizaje integral. Nuestra propuesta incluye:</p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 not-prose">
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <p class="text-sm font-bold text-puma-coral mb-1">Artística</p>
+                        <p class="text-xs text-puma-muted">para despertar la creatividad y la libre expresión.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <p class="text-sm font-bold text-puma-teal mb-1">Educación Física</p>
+                        <p class="text-xs text-puma-muted">fomentando el movimiento y el desarrollo motor.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <p class="text-sm font-bold text-puma-gold mb-1">Inglés</p>
+                        <p class="text-xs text-puma-muted">una introducción lúdica a un nuevo idioma.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <p class="text-sm font-bold text-puma-coral mb-1">Música</p>
+                        <p class="text-xs text-puma-muted">explorando ritmos, sonidos y canciones.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100">
+                        <p class="text-sm font-bold text-puma-teal mb-1">Educación Cristiana</p>
+                        <p class="text-xs text-puma-muted">transmitiendo valores con amor y respeto.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🏛️ Un Edificio Único Diseñado para los Chicos -->
+            <div class="mt-10">
+                <h3 class="text-xl md:text-2xl font-black text-puma-dark font-heading mb-4">🏛️ Un Edificio Único Diseñado para los Chicos</h3>
+                <p class="text-base text-puma-text leading-relaxed mb-4">Nuestras instalaciones están pensadas exclusivamente para la comodidad, la seguridad y la autonomía de los niños:</p>
+                <div class="space-y-3">
+                    <div class="bg-white rounded-2xl p-4 border-l-4 border-puma-coral">
+                        <p class="text-sm"><strong class="text-puma-dark">Baños integrados en cada sala:</strong> Un diferencial clave. Los chicos no necesitan salir de su aula para ir al baño, lo que garantiza mayor supervisión, higiene y seguridad.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border-l-4 border-puma-teal">
+                        <p class="text-sm"><strong class="text-puma-dark">Salas en Planta Baja:</strong> Cuentan con patios internos propios, ideales para momentos de juego controlado y luz natural.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border-l-4 border-puma-gold">
+                        <p class="text-sm"><strong class="text-puma-dark">Planta Alta:</strong> Equipada con un amplio SUM (Salón de Usos Múltiples) donde se realizan las clases de Educación Física y eventos especiales.</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 border-l-4 border-puma-coral">
+                        <p class="text-sm"><strong class="text-puma-dark">Parque al aire libre:</strong> Un hermoso espacio verde con juegos para que disfruten del movimiento y la naturaleza.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 💕 ¿Por qué elegir Pumitas? -->
+            <div class="mt-10 bg-puma-coral/5 rounded-3xl p-6 border-l-4 border-puma-coral">
+                <h3 class="text-xl md:text-2xl font-black text-puma-dark font-heading mb-4">💕 ¿Por qué elegir Pumitas?</h3>
+                <p class="text-base text-puma-text leading-relaxed">Porque contamos con un <strong>equipo docente amoroso, comprometido y profesional</strong> que acompaña cada día con ternura. Entendemos que el jardín es el puente entre el hogar y el mundo, y trabajamos codo a codo con las familias para construir una comunidad unida y un espacio muy lindo donde dejar los mejores recuerdos de la infancia.</p>
+            </div>
+
+            <!-- CTA -->
+            <div class="mt-8 text-center">
+                <p class="text-base font-bold text-puma-dark mb-4">¡Vení a conocernos!</p>
+                <a href="contacto.html" class="inline-flex items-center gap-2 px-6 py-3 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:-translate-y-0.5 uppercase tracking-wide">
+                    Coordiná una entrevista
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+<h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-6 text-center">Nuestras Áreas de Trabajo</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Área 1: Socioeducativas -->
+            <div class="bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-coral/30 transition-all reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-coral/10 flex items-center justify-center mb-5">
+                    <svg class="w-7 h-7 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                </div>
+                <h3 class="text-lg font-extrabold text-puma-dark font-heading mb-2">Áreas Socioeducativas</h3>
+                <p class="text-sm text-puma-muted leading-relaxed">Coordinan los programas centrales de <strong>Jardín de Infantes</strong>, <strong>Casa del Niño</strong> y <strong>Jóvenes</strong>.</p>
+            </div>
+
+            <!-- Área 2: Cocina e Higiene -->
+            <div class="bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-teal/30 transition-all reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-teal/10 flex items-center justify-center mb-5">
+                    <svg class="w-7 h-7 text-puma-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/></svg>
+                </div>
+                <h3 class="text-lg font-extrabold text-puma-dark font-heading mb-2">Cocina e Higiene</h3>
+                <p class="text-sm text-puma-muted leading-relaxed">Garantizan la <strong>nutrición diaria esencial</strong> y el <strong>cuidado y la higiene</strong> de todos los participantes.</p>
+                <!-- PLACEHOLDER PENDIENTE: Fotos de la cocina -->
+                <div class="mt-3 rounded-xl border-2 border-dashed border-gray-200 aspect-video bg-gray-50 flex items-center justify-center">
+                    <span class="text-xs text-gray-400 font-medium">Fotos pendientes</span>
+                </div>
+            </div>
+
+            <!-- Área 3: Administración -->
+            <div class="bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-gold/50 transition-all reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-gold/20 flex items-center justify-center mb-5">
+                    <svg class="w-7 h-7 text-puma-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <h3 class="text-lg font-extrabold text-puma-dark font-heading mb-2">Administración</h3>
+                <p class="text-sm text-puma-muted leading-relaxed">Garantiza la <strong>gestión eficiente de los recursos</strong> y el funcionamiento institucional.</p>
+            </div>
+
+            <!-- Área 4: Desarrollo -->
+            <div class="bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-coral/30 transition-all reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-coral/10 flex items-center justify-center mb-5">
+                    <svg class="w-7 h-7 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </div>
+                <h3 class="text-lg font-extrabold text-puma-dark font-heading mb-2">Desarrollo</h3>
+                <p class="text-sm text-puma-muted leading-relaxed">Impulsa las <strong>alianzas, eventos y estrategias</strong> necesarias para sostener y expandir nuestra obra.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ADEBA - Asociación Deportiva Bautista -->
+    <div class="max-w-5xl mx-auto px-6 py-8">
+        <div class="bg-puma-coral/5 rounded-3xl p-8 md:p-12 border-l-4 border-puma-coral reveal">
+            <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-puma-coral/15 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-7 h-7 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-3">ADEBA - Asociación Deportiva Bautista</h2>
+                    <p class="text-base text-puma-text leading-relaxed mb-4">Es un <strong>espacio de encuentro, comunión, deportes y actividades espirituales</strong> (como campamentos y bautismos). Fue creada el <strong>5 de octubre de 1972</strong> por las iglesias evangélicas bautistas de la zona Sur. Desde <strong>2002</strong> nos hacemos cargo del predio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CULTURA Y VALORES -->
+    <div class="max-w-4xl mx-auto px-6 py-8 pb-16">
+        <div class="bg-puma-coral/5 rounded-3xl p-8 md:p-12 border-l-4 border-puma-coral reveal">
+            <div class="flex items-start gap-4">
+                <div class="w-14 h-14 rounded-2xl bg-puma-coral/15 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-7 h-7 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                </div>
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-4">Nuestra Cultura y Valores</h2>
+                    <p class="text-base text-puma-text leading-relaxed mb-3">Nos inspira una profunda <strong>identidad basada en valores cristianos</strong>, que se traduce en acciones concretas para que cada niño y joven construya un futuro mejor.</p>
+                    <p class="text-base text-puma-text leading-relaxed">Trabajamos en un entorno donde el <strong>compañerismo es la norma</strong> y el <strong>trabajo en equipo nuestra mayor fortaleza</strong>, convencidos de que la unión y el esfuerzo compartido nos permiten alcanzar un bien mayor.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 pb-16">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- 1. JARDÍN PUMITAS -->
+            <a href="jardin.html" class="group card-lift bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-coral/30 reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-coral/10 flex items-center justify-center mb-5 group-hover:bg-puma-coral/20 transition-colors">
+                    <svg class="w-7 h-7 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/></svg>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                    <h3 class="text-lg font-extrabold text-puma-dark font-heading group-hover:text-puma-coral transition-colors">Jardín Pumitas</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-coral/10 text-puma-coral">3 a 5 años</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-coral/10 text-puma-coral">240 niños</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-coral/10 text-puma-coral">10 salas</span>
+                </div>
+                <p class="text-sm text-puma-muted leading-relaxed mb-4">Es un Jardín de Infantes donde diariamente asisten 240 niños de 3 a 5 años, contamos con 10 salas en ambos turnos entre ellas una de Doble Escolaridad, donde los niños almuerzan y meriendan. Todas las salas cuentan con materiales especiales como música, educación física, inglés y educación cristiana, agregando en la sala preescolar computación.</p>
+                <span class="text-xs font-bold text-puma-coral uppercase tracking-wider inline-flex items-center gap-1 group-hover:gap-2 transition-all">Ver más
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </span>
+            </a>
+
+            <!-- 2. CASA DEL NIÑO -->
+            <a href="casa-del-nino.html" class="group card-lift bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-teal/30 reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-teal/10 flex items-center justify-center mb-5 group-hover:bg-puma-teal/20 transition-colors">
+                    <svg class="w-7 h-7 text-puma-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                    <h3 class="text-lg font-extrabold text-puma-dark font-heading group-hover:text-puma-teal transition-colors">Casa del Niño</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-teal/10 text-puma-teal">6 a 14 años</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-teal/10 text-puma-teal">130 chicos/día</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-teal/10 text-puma-teal">8 a 17 hs</span>
+                </div>
+                <p class="text-sm text-puma-muted leading-relaxed mb-4">La Casa del Niño funciona como un complemento de la escuela, donde los niños de 6 a 14 años vienen en contra turno del colegio, aquí almuerzan y desayunan o meriendan. Contamos con dos grupos en el turno mañana y tres en el turno tarde. Aproximadamente atendemos a 130 chicos diariamente desde las 8 a las 17 hs. Además tienen ayuda escolar, recreación, computación, manualidades, entre otras actividades.</p>
+                <span class="text-xs font-bold text-puma-teal uppercase tracking-wider inline-flex items-center gap-1 group-hover:gap-2 transition-all">Ver más
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </span>
+            </a>
+
+            <!-- 3. JÓVENES PUMAS -->
+            <a href="jovenes.html" class="group card-lift bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-gold/50 reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-gold/20 flex items-center justify-center mb-5 group-hover:bg-puma-gold/30 transition-colors">
+                    <svg class="w-7 h-7 text-puma-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                    <h3 class="text-lg font-extrabold text-puma-dark font-heading group-hover:text-puma-gold transition-colors">Jóvenes Pumas</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-gold/20 text-puma-gold">14 a 18 años</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-gold/20 text-puma-gold">17 a 19:30 hs</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-gold/20 text-puma-gold">Lun/Mié/Vie</span>
+                </div>
+                <p class="text-sm text-puma-muted leading-relaxed mb-4">Este grupo está destinado a los niños que egresan de Casa del Niño. Está abierto a toda la comunidad que quiera participar. Esta actividad se desarrolla de 17 a 19:30 hs los lunes, miércoles y viernes. Y es para adolescentes de 14 a 18 años. Se les ofrece clases de canto e instrumentos varios, recreación deportiva, manualidades y merienda.</p>
+                <span class="text-xs font-bold text-puma-gold uppercase tracking-wider inline-flex items-center gap-1 group-hover:gap-2 transition-all">Ver más
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </span>
+            </a>
+
+            <!-- 4. ADMINISTRACIÓN Y DESARROLLO DE RECURSOS -->
+            <div class="group card-lift bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-coral/30 reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-coral/10 flex items-center justify-center mb-5 group-hover:bg-puma-coral/20 transition-colors">
+                    <svg class="w-7 h-7 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                    <h3 class="text-lg font-extrabold text-puma-dark font-heading group-hover:text-puma-coral transition-colors">Administración y Desarrollo de Recursos</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-coral/10 text-puma-coral">Inscripciones</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-coral/10 text-puma-coral">Atención al público</span>
+                </div>
+                <p class="text-sm text-puma-muted leading-relaxed mb-4">Aquí te esperan para inscribirte en Jardín Pumitas, Casa del Niño, Cursos de Computación. Siempre en un ambiente cálido y buena predisposición.</p>
+                <a href="contacto.html" class="text-xs font-bold text-puma-coral uppercase tracking-wider inline-flex items-center gap-1 group-hover:gap-2 transition-all">Contactanos
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+
+            <!-- 5. COCINA E HIGIENE -->
+            <a href="cocina.html" class="group card-lift bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-teal/30 reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-teal/10 flex items-center justify-center mb-5 group-hover:bg-puma-teal/20 transition-colors">
+                    <svg class="w-7 h-7 text-puma-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                    <h3 class="text-lg font-extrabold text-puma-dark font-heading group-hover:text-puma-teal transition-colors">Cocina e Higiene</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-teal/10 text-puma-teal">Almuerzo</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-teal/10 text-puma-teal">Merienda</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-teal/10 text-puma-teal">250+ raciones/día</span>
+                </div>
+                <p class="text-sm text-puma-muted leading-relaxed mb-4">Las encargadas de la Cocina e Higiene de Pumas tienen la tarea más importante y delicada de ofrecer lo mejor de si mismas cocinando con mucho amor y dedicación para los chicos tanto del almuerzo como así de la merienda.</p>
+                <span class="text-xs font-bold text-puma-teal uppercase tracking-wider inline-flex items-center gap-1 group-hover:gap-2 transition-all">Ver más
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </span>
+            </a>
+
+            <!-- 6. COMPUTACIÓN Y CAPACITACIÓN A INSTITUCIONES -->
+            <div class="group card-lift bg-white rounded-3xl border border-gray-100 p-7 hover:border-puma-gold/50 reveal">
+                <div class="w-14 h-14 rounded-2xl bg-puma-gold/20 flex items-center justify-center mb-5 group-hover:bg-puma-gold/30 transition-colors">
+                    <svg class="w-7 h-7 text-puma-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8m-3.5-9.25L12 9l-2 4 4-1 1 4-3.5-3.5zM4 6a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
+                </div>
+                <div class="flex items-center gap-2 mb-2">
+                    <h3 class="text-lg font-extrabold text-puma-dark font-heading group-hover:text-puma-gold transition-colors">Computación y Capacitación a Instituciones</h3>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mb-3">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-gold/20 text-puma-gold">Cursos</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-puma-gold/20 text-puma-gold">Abierto a la comunidad</span>
+                </div>
+                <p class="text-sm text-puma-muted leading-relaxed mb-4">Se ofrece: Cursos de computación tanto para chicos de jardín de Infantes, Casa del Niño, jóvenes como toda la comunidad interesada en aprender esta importante asignatura de hoy en día.</p>
+                <a href="contacto.html" class="text-xs font-bold text-puma-gold uppercase tracking-wider inline-flex items-center gap-1 group-hover:gap-2 transition-all">Informate
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- FOOTER -->
+<footer class="bg-puma-footer pt-16 pb-8">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div>
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="fotos/logo.png" alt="Pumas del Sur" class="w-11 h-11 rounded-2xl object-cover">
+                    <div><span class="text-white font-extrabold text-sm block font-heading">Pumas del Sur</span><span class="text-gray-500 text-[10px] font-semibold uppercase tracking-wider">Asociación Civil</span></div>
+                </div>
+                <p class="text-sm text-gray-400 leading-relaxed">Centro de Ayuda Integral a la Niñez y Adolescencia. Lomas de Zamora, Buenos Aires.</p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Páginas</h4>
+                <div class="space-y-2.5">
+                    <a href="index.html#page-organizacion" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Organización</a>
+                    <a href="index.html#page-antecedentes" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Antecedentes</a>
+                    <a href="blog.html" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Blog</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Colaborar</h4>
+                <div class="space-y-2.5">
+                    <a href="index.html#page-ayudanos" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Ayudanos</a>
+                    <a href="contacto.html" class="block text-sm text-gray-400 hover:text-puma-coral transition-colors">Contacto</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Contacto</h4>
+                <div class="space-y-2.5 text-sm text-gray-500">
+                    <p>Dirección editable</p>
+                    <p>Teléfono editable</p>
+                    <p>Email editable</p>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-gray-600">© 2025 Asociación Civil Pumas del Sur. Todos los derechos reservados.</p>
+            <div class="flex items-center gap-3">
+                <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-puma-coral hover:text-white transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-puma-coral hover:text-white transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+                <a href="#" class="w-9 h-9 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-puma-coral hover:text-white transition-all"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- JAVASCRIPT -->
+<script>
+// === Navbar scroll effect ===
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+        navbar.classList.add('nav-scrolled');
+    } else {
+        navbar.classList.remove('nav-scrolled');
+    }
+});
+
+// === Mobile menu ===
+const menuToggle = document.getElementById('menu-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const hamburger = document.getElementById('hamburger');
+let menuOpen = false;
+
+menuToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+        mobileMenu.style.transform = 'translateX(0)';
+        hamburger.children[0].style.transform = 'rotate(45deg) translateY(6px)';
+        hamburger.children[1].style.opacity = '0';
+        hamburger.children[2].style.transform = 'rotate(-45deg) translateY(-6px)';
+        hamburger.children[2].style.width = '1.5rem';
+    } else {
+        mobileMenu.style.transform = '';
+        hamburger.children[0].style.transform = '';
+        hamburger.children[1].style.opacity = '';
+        hamburger.children[2].style.transform = '';
+        hamburger.children[2].style.width = '';
+    }
+});
+
+// Close mobile menu on link click
+document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.style.transform = '';
+        hamburger.children[0].style.transform = '';
+        hamburger.children[1].style.opacity = '';
+        hamburger.children[2].style.transform = '';
+        hamburger.children[2].style.width = '';
+    });
+});
+
+// === Donate amount buttons ===
+document.querySelectorAll('.donate-amount').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.donate-amount').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+    });
+});
+
+// === Scroll reveal ===
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+// === Smooth scroll ===
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+
+// === FAQ Accordion ===
+document.querySelectorAll('.faq-toggle').forEach(toggle => {
+    toggle.addEventListener('click', function () {
+        const item = this.closest('.faq-item');
+        const content = item.querySelector('.faq-content');
+        const icon = this.querySelector('.faq-icon');
+        const isOpen = this.getAttribute('aria-expanded') === 'true';
+
+        // Close all others
+        document.querySelectorAll('.faq-item').forEach(other => {
+            if (other !== item) {
+                other.querySelector('.faq-content').style.maxHeight = '0';
+                other.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
+                other.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+            }
+        });
+
+        // Toggle current
+        if (isOpen) {
+            content.style.maxHeight = '0';
+            this.setAttribute('aria-expanded', 'false');
+            icon.style.transform = 'rotate(0deg)';
+        } else {
+            content.style.maxHeight = content.scrollHeight + 'px';
+            this.setAttribute('aria-expanded', 'true');
+            icon.style.transform = 'rotate(180deg)';
+        }
+    });
+});
+// === Donation Form: Amount Buttons ===
+document.querySelectorAll('.amount-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const customWrapper = document.getElementById('custom-amount-wrapper');
+        if (this.dataset.amount === 'other') {
+            customWrapper.classList.remove('hidden');
+            document.getElementById('custom-amount').focus();
+        } else {
+            customWrapper.classList.add('hidden');
+        }
+    });
+});
+
+// Prevent form submission (demo)
+document.getElementById('donation-form')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('¡Gracias por tu intención de donar! Este es un formulario de demostración.');
+});
+</script>
+</body>
+</html>

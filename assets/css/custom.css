@@ -1,0 +1,292 @@
+/* =========================================
+   PUMAS DEL SUR - Estilos personalizados v2
+   Diseño Modern Nonprofit
+   ========================================= */
+
+/* =========================================
+   ANIMACIONES
+   ========================================= */
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes scroll-feed {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+.anim-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+.anim-right { animation: fadeInRight 0.8s ease-out forwards; opacity: 0; }
+
+.d1 { animation-delay: .1s; }
+.d2 { animation-delay: .2s; }
+.d3 { animation-delay: .3s; }
+.d4 { animation-delay: .4s; }
+.d5 { animation-delay: .5s; }
+.d7 { animation-delay: .7s; }
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* =========================================
+   HERO BACKGROUND
+   ========================================= */
+
+.hero-bg {
+    background:
+        linear-gradient(135deg, rgba(30,39,46,0.80) 0%, rgba(30,39,46,0.45) 45%, rgba(232,93,53,0.15) 100%),
+        url('../fotos/foto-1.jpeg') center/cover no-repeat;
+}
+
+/* =========================================
+   TEXT GRADIENT
+   ========================================= */
+
+.text-gradient {
+    background: linear-gradient(135deg, #E85D35 0%, #F4B942 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* =========================================
+   GLASS EFFECT
+   ========================================= */
+
+.glass {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* =========================================
+   CARD LIFT
+   ========================================= */
+
+.card-lift {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+/* =========================================
+   PILLAR ICON
+   ========================================= */
+
+.pillar-icon {
+    transition: all 0.3s ease;
+}
+.group:hover .pillar-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* =========================================
+   NAVBAR SCROLL
+   ========================================= */
+
+#navbar.nav-scrolled {
+    background: rgba(255,255,255,0.97) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 20px rgba(0,0,0,0.08);
+}
+
+#navbar.nav-scrolled .nav-logo-text { color: #2D3436 !important; }
+#navbar.nav-scrolled .nav-logo-sub { color: #777 !important; }
+#navbar.nav-scrolled .nav-link { color: #444 !important; }
+#navbar.nav-scrolled .nav-link:hover { color: #E85D35 !important; }
+#navbar.nav-scrolled #hamburger span { background: #2D3436 !important; }
+
+/* WordPress menu items when scrolled */
+#navbar.nav-scrolled .menu > li > a {
+    color: #444444 !important;
+}
+#navbar.nav-scrolled .menu > li > a:hover {
+    color: #E85D35 !important;
+}
+
+/* =========================================
+   HAMBURGER ANIMATION
+   ========================================= */
+
+#menu-toggle.active #hamburger span:nth-child(1) {
+    transform: rotate(45deg) translateY(6px);
+}
+#menu-toggle.active #hamburger span:nth-child(2) {
+    opacity: 0;
+}
+#menu-toggle.active #hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-6px);
+    width: 1.5rem;
+}
+
+#mobile-menu.menu-open {
+    transform: translateX(0) !important;
+}
+
+/* =========================================
+   DONATE AMOUNT BUTTONS
+   ========================================= */
+
+.donate-amount {
+    cursor: pointer;
+}
+.donate-amount.selected {
+    border-color: #E85D35 !important;
+    background: rgba(232,93,53,0.08) !important;
+    color: #E85D35 !important;
+}
+
+/* =========================================
+   SCROLL REVEAL
+   ========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease-out;
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   FEED SCROLL (widget donaciones)
+   ========================================= */
+
+.feed-scroll {
+    animation: scroll-feed 14s linear infinite;
+}
+.feed-scroll:hover {
+    animation-play-state: paused;
+}
+
+/* =========================================
+   CARRUSEL DE IMÁGENES (conservado)
+   ========================================= */
+
+.carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background: #f7f7f7;
+    border: 1px solid #f3f4f6;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+.carousel-slide {
+    min-width: 100%;
+    flex-shrink: 0;
+}
+
+.carousel-slide img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .carousel-slide { min-width: 33.333%; }
+}
+
+@media (min-width: 1024px) {
+    .carousel-slide { min-width: 25%; }
+}
+
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    border: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    color: #777;
+}
+
+.carousel-btn:hover {
+    background: white;
+    color: #E85D35;
+    border-color: #E85D35;
+    box-shadow: 0 4px 12px rgba(232,93,53,0.15);
+}
+
+.carousel-btn--prev { left: 12px; }
+.carousel-btn--next { right: 12px; }
+
+.carousel-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.carousel-dots {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d6d3d1;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+    padding: 0;
+}
+
+.carousel-dot.active {
+    background: #E85D35;
+    width: 24px;
+    border-radius: 4px;
+}
+
+.carousel-counter {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #aaa;
+    z-index: 10;
+    background: rgba(255,255,255,0.85);
+    padding: 4px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+}
