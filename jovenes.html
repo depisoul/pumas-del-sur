@@ -41,7 +41,7 @@
         h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; }
         .hero-bg {
             background: linear-gradient(135deg, rgba(30,39,46,0.80) 0%, rgba(30,39,46,0.45) 45%, rgba(42,157,143,0.15) 100%),
-            url('fotos/logo.png') center/cover no-repeat;
+            url('fotos/logos/logo.png') center/cover no-repeat;
         }
         @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
         @keyframes fadeInRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
@@ -104,7 +104,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
         <a href="index.html" class="flex items-center gap-3">
             <div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
-                <img src="fotos/logo.png" alt="Pumas del Sur" class="w-20 h-20 rounded-2xl object-cover">
+                <img id="nav-logo" src="fotos/logos/logo.png" alt="Pumas del Sur" class="w-16 h-16 object-cover">
             </div>
             <div class="hidden sm:block">
                 <span class="nav-logo-text font-extrabold text-base leading-tight block font-heading text-white">Asociación Civil</span>
@@ -137,7 +137,7 @@
             </div>
             <a href="contacto.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Contacto</a>
             <a href="blog.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Blog</a>
-            <a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+            <a href="ayudanos.html" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
         </div>
         <button id="menu-toggle" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors">
             <div class="flex flex-col gap-1.5" id="hamburger">
@@ -162,7 +162,7 @@
             <a href="cooperativa.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Cooperativa</a>
             <a href="contacto.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Contacto</a>
             <a href="blog.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Blog</a>
-            <div class="mt-8"><a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
+            <div class="mt-8"><a href="ayudanos.html" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
         </div>
     </div>
 </nav>
@@ -198,14 +198,89 @@
         </div>
     </div>
 
-    <!-- IMÁGENES (jov0.jpg y jov1.jpg) -->
+    <!-- CARRUSEL — 7 fotos de fotos/Jovenes/ (jov0.jpg a jov6.jpg) -->
     <div class="max-w-5xl mx-auto px-6 py-8 relative z-10">
-        <div class="grid md:grid-cols-2 gap-4">
-            <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] bg-puma-cream border border-gray-100">
-                <img src="fotos/Jovenes/jov0.jpg" alt="Adolescentes y Jóvenes - imagen 1" class="w-full h-full object-cover">
-            </div>
-            <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3] bg-puma-cream border border-gray-100">
-                <img src="fotos/Jovenes/jov1.jpg" alt="Adolescentes y Jóvenes - imagen 2" class="w-full h-full object-cover">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-2">Nuestros Jóvenes</h2>
+            <p class="text-sm text-puma-muted">Conocé las actividades y momentos compartidos.</p>
+        </div>
+        <div class="relative">
+            <div id="jov-carousel" class="relative overflow-hidden rounded-3xl shadow-xl border border-gray-100">
+                <div id="jov-track" class="flex transition-transform duration-700 ease-out">
+                    <!-- Slide 1 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/Jovenes/jov0.jpg" alt="Adolescentes y Jóvenes - imagen 1" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Actividades cotidianas</p>
+                            <p class="text-xs opacity-80">1 de 7</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/Jovenes/jov1.jpg" alt="Adolescentes y Jóvenes - imagen 2" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Talleres</p>
+                            <p class="text-xs opacity-80">2 de 7</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/Jovenes/jov2.jpg" alt="Adolescentes y Jóvenes - imagen 3" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Encuentros</p>
+                            <p class="text-xs opacity-80">3 de 7</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/Jovenes/jov3.jpg" alt="Adolescentes y Jóvenes - imagen 4" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Proyectos</p>
+                            <p class="text-xs opacity-80">4 de 7</p>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/Jovenes/jov4.jpg" alt="Adolescentes y Jóvenes - imagen 5" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Recreación</p>
+                            <p class="text-xs opacity-80">5 de 7</p>
+                        </div>
+                    </div>
+                    <!-- Slide 6 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/Jovenes/jov5.jpg" alt="Adolescentes y Jóvenes - imagen 6" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Contención</p>
+                            <p class="text-xs opacity-80">6 de 7</p>
+                        </div>
+                    </div>
+                    <!-- Slide 7 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/Jovenes/jov6.jpg" alt="Adolescentes y Jóvenes - imagen 7" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Crecimiento</p>
+                            <p class="text-xs opacity-80">7 de 7</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Botones anterior/siguiente -->
+                <button id="jov-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-lg flex items-center justify-center hover:bg-white transition-all z-10" aria-label="Anterior">
+                    <svg class="w-5 h-5 text-puma-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button id="jov-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-lg flex items-center justify-center hover:bg-white transition-all z-10" aria-label="Siguiente">
+                    <svg class="w-5 h-5 text-puma-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <!-- Indicadores (dots) -->
+                <div id="jov-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                    <button class="jov-dot w-2.5 h-2.5 rounded-full bg-white transition-all" data-index="0" aria-label="Ir a imagen 1"></button>
+                    <button class="jov-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="1" aria-label="Ir a imagen 2"></button>
+                    <button class="jov-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="2" aria-label="Ir a imagen 3"></button>
+                    <button class="jov-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="3" aria-label="Ir a imagen 4"></button>
+                    <button class="jov-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="4" aria-label="Ir a imagen 5"></button>
+                    <button class="jov-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="5" aria-label="Ir a imagen 6"></button>
+                    <button class="jov-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="6" aria-label="Ir a imagen 7"></button>
+                </div>
             </div>
         </div>
     </div>
@@ -292,7 +367,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div>
                 <div class="flex items-center gap-3 mb-4">
-                    <img src="fotos/logo.png" alt="Pumas del Sur" class="w-11 h-11 rounded-2xl object-cover">
+                    <img src="fotos/logos/logo-footer.png" alt="Pumas del Sur" class="w-10 h-10 object-cover">
                     <div><span class="text-white font-extrabold text-sm block font-heading">Pumas del Sur</span><span class="text-gray-500 text-[10px] font-semibold uppercase tracking-wider">Asociación Civil</span></div>
                 </div>
                 <p class="text-sm text-gray-400 leading-relaxed">Centro de Ayuda Integral a la Niñez y Adolescencia. Lomas de Zamora, Buenos Aires.</p>
@@ -316,9 +391,9 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Contacto</h4>
                 <div class="space-y-2.5 text-sm text-gray-500">
-                    <p>Dirección editable</p>
-                    <p>Teléfono editable</p>
-                    <p>Email editable</p>
+                    <p>12 de Octubre 1874, Banfield</p>
+                    <p><a href="tel:+541120856105" class="hover:text-puma-coral transition-colors">11 2085-6105</a></p>
+                    <p><a href="mailto:info@pumasdelsur.org.ar" class="hover:text-puma-coral transition-colors break-all">info@pumasdelsur.org.ar</a></p>
                 </div>
             </div>
         </div>
@@ -336,11 +411,14 @@
 <script>
 // === Navbar scroll effect ===
 const navbar = document.getElementById('navbar');
+const navLogo = document.getElementById('nav-logo');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 80) {
         navbar.classList.add('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo-scrolled.png';
     } else {
         navbar.classList.remove('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo.png';
     }
 });
 
@@ -689,6 +767,55 @@ document.getElementById('donation-form')?.addEventListener('submit', function(e)
       }
     });
   });
+})();
+</script>
+
+<!-- JS DEL CARRUSEL JÓVENES -->
+<script>
+(function() {
+    const track = document.getElementById('jov-track');
+    if (!track) return;
+    const slides = track.querySelectorAll('.min-w-full');
+    const total = slides.length;
+    const dots = document.querySelectorAll('.jov-dot');
+    const prevBtn = document.getElementById('jov-prev');
+    const nextBtn = document.getElementById('jov-next');
+    let current = 0;
+    let autoAdvanceInterval;
+
+    function goTo(idx) {
+        current = (idx + total) % total;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => {
+            d.classList.remove('bg-white', 'w-6');
+            d.classList.add(i === current ? 'bg-white' : 'bg-white/50');
+            if (i === current) d.classList.add('w-6');
+        });
+    }
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+    function startAutoAdvance() { autoAdvanceInterval = setInterval(next, 5000); }
+    function stopAutoAdvance() { clearInterval(autoAdvanceInterval); }
+
+    if (nextBtn) nextBtn.addEventListener('click', () => { next(); stopAutoAdvance(); startAutoAdvance(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prev(); stopAutoAdvance(); startAutoAdvance(); });
+    dots.forEach((dot, i) => { dot.addEventListener('click', () => { goTo(i); stopAutoAdvance(); startAutoAdvance(); }); });
+
+    const carousel = document.getElementById('jov-carousel');
+    if (carousel) {
+        carousel.addEventListener('mouseenter', stopAutoAdvance);
+        carousel.addEventListener('mouseleave', startAutoAdvance);
+    }
+    let touchStartX = 0, touchEndX = 0;
+    if (carousel) {
+        carousel.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        carousel.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) { if (diff > 0) next(); else prev(); stopAutoAdvance(); startAutoAdvance(); }
+        }, { passive: true });
+    }
+    startAutoAdvance();
 })();
 </script>
 

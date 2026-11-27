@@ -41,7 +41,7 @@
         h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; }
         .hero-bg {
             background: linear-gradient(135deg, rgba(30,39,46,0.80) 0%, rgba(30,39,46,0.45) 45%, rgba(42,157,143,0.15) 100%),
-            url('fotos/logo.png') center/cover no-repeat;
+            url('fotos/logos/logo.png') center/cover no-repeat;
         }
         @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
         @keyframes fadeInRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
@@ -75,6 +75,9 @@
         .amount-btn:last-child { border-right:none; }
         .amount-btn:hover { background:rgba(255,255,255,0.05); color:white; }
         .amount-btn.active { background:#2A9D8F; color:white; }
+        .mode-btn { color:rgba(255,255,255,0.55); cursor:pointer; font-family:'Nunito',sans-serif; transition:all 0.25s ease; }
+        .mode-btn:hover { color:white; }
+        .mode-btn.active { background:#2A9D8F; color:white; }
         select option { background:#2D3436; color:white; }
         input[type="date"]::-webkit-calendar-picker-indicator { filter:invert(1); cursor:pointer; }
         .form-input-dark::placeholder { color:rgba(255,255,255,0.3); }
@@ -96,17 +99,12 @@
         </style>
 </head>
 <body class="bg-white text-puma-dark antialiased overflow-x-hidden">
-
-
-<body>
-
-<body>
 <!-- NAVBAR -->
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-puma-dark">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
         <a href="index.html" class="flex items-center gap-3">
             <div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
-                <img src="fotos/logo.png" alt="Pumas del Sur" class="w-20 h-20 rounded-2xl object-cover">
+                <img id="nav-logo" src="fotos/logos/logo.png" alt="Pumas del Sur" class="w-16 h-16 object-cover">
             </div>
             <div class="hidden sm:block">
                 <span class="nav-logo-text font-extrabold text-base leading-tight block font-heading text-white">Asociación Civil</span>
@@ -139,7 +137,7 @@
             </div>
             <a href="contacto.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Contacto</a>
             <a href="blog.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Blog</a>
-            <a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+            <a href="#donar-mensual" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
         </div>
         <button id="menu-toggle" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors">
             <div class="flex flex-col gap-1.5" id="hamburger">
@@ -164,7 +162,7 @@
             <a href="cooperativa.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Cooperativa</a>
             <a href="contacto.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Contacto</a>
             <a href="blog.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Blog</a>
-            <div class="mt-8"><a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
+            <div class="mt-8"><a href="#donar-mensual" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
         </div>
     </div>
 </nav>
@@ -226,7 +224,7 @@
                 <h3 class="text-xl font-extrabold text-puma-dark mb-2 font-heading">Donaciones de Dinero</h3>
                 <p class="text-sm text-puma-muted leading-relaxed">Puedes realizar un <strong>aporte único o mensual</strong> a través de nuestro botón de donaciones. Recibimos el apoyo tanto de <strong>donantes individuales</strong> que quieren sumar su granito de arena, como de <strong>alianzas corporativas</strong> que buscan generar un impacto social con su empresa.</p>
                 <!-- Botón de Mercado Pago -->
-                <a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="mt-4 inline-flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#00B1EA] text-white font-extrabold text-sm rounded-2xl hover:bg-[#0096C7] transition-all duration-300 shadow-lg uppercase tracking-wide">
+                <a href="#donar-mensual" class="mt-4 inline-flex items-center justify-center gap-2 w-full px-5 py-3 bg-[#00B1EA] text-white font-extrabold text-sm rounded-2xl hover:bg-[#0096C7] transition-all duration-300 shadow-lg uppercase tracking-wide">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M14.060 4.04l4.888 1.094 2.052 5.367-3.218 3.498c.061 1.343-.061 2.687-.367 4.03l-2.296 1.219-3.95-2.072v-2.953l2.296-2.5-3.218-1.281-1.404-1.282-2.296-.366.918-1.281 3.524-1.531zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0z"/></svg>
                     Donar con Mercado Pago
                 </a>
@@ -305,8 +303,33 @@
             <div class="relative z-10 max-w-xl mx-auto">
                 <!-- Header -->
                 <div class="text-center mb-8">
-                    <h2 class="text-2xl md:text-3xl font-black text-white font-heading tracking-tight mb-2">DONÁ MENSUALMENTE</h2>
-                    <p class="text-sm text-white/60">Tu aporte mensual garantiza la continuidad de nuestros programas.</p>
+                    <h2 class="text-2xl md:text-3xl font-black text-white font-heading tracking-tight mb-2">HACÉ TU DONACIÓN</h2>
+                    <p class="text-sm text-white/60">Tu aporte sostenido garantiza la continuidad de nuestros programas.</p>
+                </div>
+
+                <!-- Toggle: Única / Mensual -->
+                <div class="mb-6">
+                    <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-white/5 border border-white/20">
+                        <button type="button" id="mode-unique" class="mode-btn active py-3 text-sm font-bold rounded-md flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Donación única
+                        </button>
+                        <button type="button" id="mode-monthly" class="mode-btn py-3 text-sm font-bold rounded-md flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v16h16V8l-4-4H4zm4 4h8M8 12h8M8 16h5"/></svg>
+                            Donación mensual
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Nota mensual (oculta por defecto) -->
+                <div id="monthly-note" class="hidden mb-6 p-4 rounded-lg bg-puma-coral/10 border border-puma-coral/30">
+                    <div class="flex items-start gap-3">
+                        <svg class="w-5 h-5 text-puma-coral flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                        <div>
+                            <p class="text-sm text-white font-bold mb-1">Débito automático mensual</p>
+                            <p class="text-xs text-white/80 leading-relaxed">Se descontará el monto elegido cada mes de tu tarjeta o saldo de Mercado Pago. <span class="text-puma-coral font-bold">Podés cancelar cuando quieras</span> desde tu cuenta de Mercado Pago o escribiéndonos.</p>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Selección de monto -->
@@ -386,8 +409,9 @@
 
                     <!-- Botón SIGUIENTE -->
                     <div class="pt-4">
-                        <button type="submit" class="w-full py-4 bg-puma-gold text-puma-dark font-black text-lg rounded-md hover:bg-yellow-400 transition-all duration-300 uppercase tracking-wide">
-                            Siguiente
+                        <button type="submit" id="submit-btn" class="w-full py-4 bg-puma-gold text-puma-dark font-black text-lg rounded-md hover:bg-yellow-400 transition-all duration-300 uppercase tracking-wide flex items-center justify-center gap-2">
+                            <span id="submit-text">Donar ahora</span>
+                            <svg id="submit-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </button>
                     </div>
 
@@ -405,7 +429,6 @@
         </div>
 
 
-        </div>
     </div>
 </section>
 <!-- FOOTER -->
@@ -414,7 +437,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div>
                 <div class="flex items-center gap-3 mb-4">
-                    <img src="fotos/logo.png" alt="Pumas del Sur" class="w-11 h-11 rounded-2xl object-cover">
+                    <img src="fotos/logos/logo-footer.png" alt="Pumas del Sur" class="w-10 h-10 object-cover">
                     <div><span class="text-white font-extrabold text-sm block font-heading">Pumas del Sur</span><span class="text-gray-500 text-[10px] font-semibold uppercase tracking-wider">Asociación Civil</span></div>
                 </div>
                 <p class="text-sm text-gray-400 leading-relaxed">Centro de Ayuda Integral a la Niñez y Adolescencia. Lomas de Zamora, Buenos Aires.</p>
@@ -437,9 +460,9 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Contacto</h4>
                 <div class="space-y-2.5 text-sm text-gray-500">
-                    <p>Dirección editable</p>
-                    <p>Teléfono editable</p>
-                    <p>Email editable</p>
+                    <p>12 de Octubre 1874, Banfield</p>
+                    <p><a href="tel:+541120856105" class="hover:text-puma-coral transition-colors">11 2085-6105</a></p>
+                    <p><a href="mailto:info@pumasdelsur.org.ar" class="hover:text-puma-coral transition-colors break-all">info@pumasdelsur.org.ar</a></p>
                 </div>
             </div>
         </div>
@@ -457,11 +480,14 @@
 <script>
 // === Navbar scroll effect ===
 const navbar = document.getElementById('navbar');
+const navLogo = document.getElementById('nav-logo');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 80) {
         navbar.classList.add('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo-scrolled.png';
     } else {
         navbar.classList.remove('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo.png';
     }
 });
 
@@ -576,11 +602,57 @@ document.querySelectorAll('.amount-btn').forEach(btn => {
     });
 });
 
-// Prevent form submission (demo)
-document.getElementById('donation-form')?.addEventListener('submit', function(e) {
+// === Donation mode toggle (única / mensual) ===
+const MP_ONE_TIME_LINK = 'https://link.mercadopago.com.ar/pumasdelsur';
+const MP_MONTHLY_LINK = 'https://mpago.la/1DPEiYZ'; // ← Link real de suscripción mensual
+let donationMode = 'unique'; // 'unique' | 'monthly'
+
+const modeUnique = document.getElementById('mode-unique');
+const modeMonthly = document.getElementById('mode-monthly');
+const monthlyNote = document.getElementById('monthly-note');
+const submitText = document.getElementById('submit-text');
+const submitIcon = document.getElementById('submit-icon');
+const submitBtn = document.getElementById('submit-btn');
+
+function setDonationMode(mode) {
+    donationMode = mode;
+    if (mode === 'monthly') {
+        modeUnique.classList.remove('active');
+        modeMonthly.classList.add('active');
+        monthlyNote.classList.remove('hidden');
+        submitText.textContent = 'Suscribirme mensualmente';
+        submitIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v16h16V8l-4-4H4zm4 4h8M8 12h8M8 16h5"/>';
+    } else {
+        modeMonthly.classList.remove('active');
+        modeUnique.classList.add('active');
+        monthlyNote.classList.add('hidden');
+        submitText.textContent = 'Donar ahora';
+        submitIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>';
+    }
+}
+
+modeUnique?.addEventListener('click', () => setDonationMode('unique'));
+modeMonthly?.addEventListener('click', () => setDonationMode('monthly'));
+
+// Submit handler con estado "Enviando la donación..."
+const donationForm = document.getElementById('donation-form');
+donationForm?.addEventListener('submit', function(e) {
     e.preventDefault();
-    // Redirigir a Mercado Pago para procesar la donación
-    window.open('https://link.mercadopago.com.ar/pumasdelsur', '_blank');
+    const originalText = submitText.textContent;
+    submitText.textContent = 'Enviando la donación';
+    submitIcon.classList.add('animate-spin');
+    submitIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>';
+    submitBtn.classList.add('opacity-75', 'cursor-wait');
+
+    setTimeout(() => {
+        const link = donationMode === 'monthly' ? MP_MONTHLY_LINK : MP_ONE_TIME_LINK;
+        window.open(link, '_blank');
+        // Restaurar el botón
+        submitText.textContent = originalText;
+        submitIcon.classList.remove('animate-spin');
+        setDonationMode(donationMode); // Re-renderiza el icono correcto
+        submitBtn.classList.remove('opacity-75', 'cursor-wait');
+    }, 900);
 });
 </script>
 </body>

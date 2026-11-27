@@ -41,7 +41,7 @@
         h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; }
         .hero-bg {
             background: linear-gradient(135deg, rgba(30,39,46,0.80) 0%, rgba(30,39,46,0.45) 45%, rgba(42,157,143,0.15) 100%),
-            url('fotos/logo.png') center/cover no-repeat;
+            url('fotos/logos/logo.png') center/cover no-repeat;
         }
         @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
         @keyframes fadeInRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
@@ -104,7 +104,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
         <a href="index.html" class="flex items-center gap-3">
             <div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
-                <img src="fotos/logo.png" alt="Pumas del Sur" class="w-20 h-20 rounded-2xl object-cover">
+                <img id="nav-logo" src="fotos/logos/logo.png" alt="Pumas del Sur" class="w-16 h-16 object-cover">
             </div>
             <div class="hidden sm:block">
                 <span class="nav-logo-text font-extrabold text-base leading-tight block font-heading text-white">Asociación Civil</span>
@@ -137,7 +137,7 @@
             </div>
             <a href="contacto.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Contacto</a>
             <a href="blog.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Blog</a>
-            <a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+            <a href="ayudanos.html" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
         </div>
         <button id="menu-toggle" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors">
             <div class="flex flex-col gap-1.5" id="hamburger">
@@ -162,7 +162,7 @@
             <a href="cooperativa.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Cooperativa</a>
             <a href="contacto.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Contacto</a>
             <a href="blog.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Blog</a>
-            <div class="mt-8"><a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
+            <div class="mt-8"><a href="ayudanos.html" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
         </div>
     </div>
 </nav>
@@ -216,23 +216,54 @@
     </div>
     <div class="max-w-6xl mx-auto px-6 py-16">
         
-    <!-- PRÓXIMAS ACTIVIDADES -->
+    <!-- POST DESTACADO: ANIVERSARIO 35 AÑOS -->
     <div class="max-w-6xl mx-auto px-6 pb-12">
-        <div class="bg-puma-coral/5 rounded-3xl p-8 md:p-12 border-l-4 border-puma-coral">
-            <div class="flex items-start gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-puma-coral/15 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-7 h-7 text-puma-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <div class="bg-gradient-to-br from-puma-teal to-puma-teal-dark rounded-3xl overflow-hidden border-l-4 border-puma-gold shadow-xl">
+            <div class="grid md:grid-cols-5 gap-0 items-stretch">
+                <div class="md:col-span-3 p-8 md:p-12 text-white">
+                    <div class="flex items-center gap-3 mb-4 flex-wrap">
+                        <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-puma-gold/20 border border-puma-gold/40">
+                            <svg class="w-3.5 h-3.5 text-puma-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+                            <span class="text-xs font-bold uppercase tracking-widest text-puma-gold">Aniversario 35 años</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20">
+                            <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            <span class="text-xs font-bold text-white">Lunes 30 de noviembre</span>
+                        </span>
+                    </div>
+                    <h2 class="text-2xl md:text-4xl font-black font-heading mb-4 leading-tight">¡Cumplimos 35 años de historia!</h2>
+                    <p class="text-white/85 text-base md:text-lg leading-relaxed mb-6">El próximo 30 de noviembre abriremos las puertas de nuestra sede en Villa Centenario, Lomas de Zamora, para reencontrarnos con toda la comunidad. Una jornada con la participación del Jardín, la Casa del Niño y el espacio de Jóvenes, reconocimiento a quienes construyeron este sueño y un show de folclore para festejar nuestras raíces.</p>
+                    <a href="post-aniversario-35.html" class="inline-flex items-center gap-2 px-7 py-3.5 bg-puma-gold text-puma-dark font-extrabold text-sm rounded-full hover:bg-white transition-all duration-300 shadow-lg hover:-translate-y-0.5 uppercase tracking-wide">
+                        Leer la nota completa
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
                 </div>
-                <div>
-                    <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-2">Próximas actividades</h2>
-                    <p class="text-base text-puma-text leading-relaxed">Enterate de las próximas actividades, eventos y campamentos que se vienen en Pumas del Sur. Mantente al tanto de todo lo que organizamos para los chicos, las familias y la comunidad.</p>
-                    <p class="text-sm text-puma-muted mt-3 italic">Próximamente: cronograma detallado de actividades.</p>
+                <div class="md:col-span-2 min-h-[200px] bg-puma-teal-dark relative overflow-hidden">
+                    <img src="fotos/hero/hero-nuevo.jpg" alt="35 años de Pumas del Sur" class="absolute inset-0 w-full h-full object-cover opacity-90">
+                    <div class="absolute inset-0 bg-gradient-to-r from-puma-teal-dark/70 via-transparent to-transparent"></div>
+                    <div class="absolute bottom-6 right-6 text-right">
+                        <span class="block text-6xl md:text-7xl font-black text-white font-heading leading-none drop-shadow-lg">35</span>
+                        <span class="block text-xs font-bold text-puma-gold uppercase tracking-widest mt-1">Años de historia</span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- POST: Aniversario 35 años -->
+            <article class="group card-lift bg-white rounded-3xl overflow-hidden border border-gray-100 reveal">
+                <div class="aspect-[16/10] overflow-hidden relative">
+                    <img src="fotos/hero/hero-nuevo.jpg" alt="Aniversario 35 años Pumas del Sur" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <span class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-puma-gold text-puma-dark text-[10px] font-extrabold uppercase tracking-wider shadow">Destacado</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-xs font-bold text-puma-gold uppercase tracking-wider mb-2">Aniversario</p>
+                    <h3 class="text-lg font-extrabold text-puma-dark mb-2 group-hover:text-puma-gold transition-colors leading-snug font-heading">¡Cumplimos 35 años de historia!</h3>
+                    <p class="text-sm text-puma-muted leading-relaxed mb-4">El 30 de noviembre abrimos las puertas de nuestra sede para reencontrarnos con la comunidad. Una jornada con show de folclore y reconocimiento a quienes construyeron este sueño.</p>
+                    <p class="text-xs text-gray-400">25 de noviembre, 2025</p>
+                </div>
+            </article>
             <article class="group card-lift bg-white rounded-3xl overflow-hidden border border-gray-100 reveal">
                 <div class="aspect-[16/10] overflow-hidden"><img src="fotos/foto-2.jpeg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div>
                 <div class="p-6">
@@ -243,7 +274,7 @@
                 </div>
             </article>
             <article class="group card-lift bg-white rounded-3xl overflow-hidden border border-gray-100 reveal">
-                <div class="aspect-[16/10] overflow-hidden"><img src="fotos/logo.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div>
+                <div class="aspect-[16/10] overflow-hidden"><img src="fotos/logos/logo.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div>
                 <div class="p-6">
                     <p class="text-xs font-bold text-puma-teal uppercase tracking-wider mb-2">Institucional</p>
                     <h3 class="text-lg font-extrabold text-puma-dark mb-2 group-hover:text-puma-teal transition-colors leading-snug font-heading">Otro título de post</h3>
@@ -252,7 +283,7 @@
                 </div>
             </article>
             <article class="group card-lift bg-white rounded-3xl overflow-hidden border border-gray-100 reveal">
-                <div class="aspect-[16/10] overflow-hidden"><img src="fotos/logo.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div>
+                <div class="aspect-[16/10] overflow-hidden"><img src="fotos/logos/logo.png" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"></div>
                 <div class="p-6">
                     <p class="text-xs font-bold text-puma-gold uppercase tracking-wider mb-2">Eventos</p>
                     <h3 class="text-lg font-extrabold text-puma-dark mb-2 group-hover:text-puma-gold transition-colors leading-snug font-heading">Un post más de ejemplo</h3>
@@ -280,7 +311,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div>
                 <div class="flex items-center gap-3 mb-4">
-                    <img src="fotos/logo.png" alt="Pumas del Sur" class="w-11 h-11 rounded-2xl object-cover">
+                    <img src="fotos/logos/logo-footer.png" alt="Pumas del Sur" class="w-10 h-10 object-cover">
                     <div><span class="text-white font-extrabold text-sm block font-heading">Pumas del Sur</span><span class="text-gray-500 text-[10px] font-semibold uppercase tracking-wider">Asociación Civil</span></div>
                 </div>
                 <p class="text-sm text-gray-400 leading-relaxed">Centro de Ayuda Integral a la Niñez y Adolescencia. Lomas de Zamora, Buenos Aires.</p>
@@ -304,9 +335,9 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Contacto</h4>
                 <div class="space-y-2.5 text-sm text-gray-500">
-                    <p>Dirección editable</p>
-                    <p>Teléfono editable</p>
-                    <p>Email editable</p>
+                    <p>12 de Octubre 1874, Banfield</p>
+                    <p><a href="tel:+541120856105" class="hover:text-puma-coral transition-colors">11 2085-6105</a></p>
+                    <p><a href="mailto:info@pumasdelsur.org.ar" class="hover:text-puma-coral transition-colors break-all">info@pumasdelsur.org.ar</a></p>
                 </div>
             </div>
         </div>
@@ -324,11 +355,14 @@
 <script>
 // === Navbar scroll effect ===
 const navbar = document.getElementById('navbar');
+const navLogo = document.getElementById('nav-logo');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 80) {
         navbar.classList.add('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo-scrolled.png';
     } else {
         navbar.classList.remove('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo.png';
     }
 });
 

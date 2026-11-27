@@ -41,7 +41,7 @@
         h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; }
         .hero-bg {
             background: linear-gradient(135deg, rgba(30,39,46,0.80) 0%, rgba(30,39,46,0.45) 45%, rgba(42,157,143,0.15) 100%),
-            url('fotos/logo.png') center/cover no-repeat;
+            url('fotos/logos/logo.png') center/cover no-repeat;
         }
         @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
         @keyframes fadeInRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
@@ -104,7 +104,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
         <a href="index.html" class="flex items-center gap-3">
             <div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
-                <img src="fotos/logo.png" alt="Pumas del Sur" class="w-20 h-20 rounded-2xl object-cover">
+                <img id="nav-logo" src="fotos/logos/logo.png" alt="Pumas del Sur" class="w-16 h-16 object-cover">
             </div>
             <div class="hidden sm:block">
                 <span class="nav-logo-text font-extrabold text-base leading-tight block font-heading text-white">Asociación Civil</span>
@@ -137,7 +137,7 @@
             </div>
             <a href="contacto.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Contacto</a>
             <a href="blog.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Blog</a>
-            <a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+            <a href="ayudanos.html" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
         </div>
         <button id="menu-toggle" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors">
             <div class="flex flex-col gap-1.5" id="hamburger">
@@ -162,7 +162,7 @@
             <a href="cooperativa.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Cooperativa</a>
             <a href="contacto.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Contacto</a>
             <a href="blog.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Blog</a>
-            <div class="mt-8"><a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
+            <div class="mt-8"><a href="ayudanos.html" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
         </div>
     </div>
 </nav>
@@ -243,7 +243,7 @@
 
                     <!-- Slide 2: jar01 -->
                     <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
-                        <img src="fotos/jar/jar1.jpeg" alt="Jardín Pumitas - imagen 2" class="max-w-full max-h-full object-cover w-full h-full">
+                        <img src="fotos/jar/jar01.jpeg" alt="Jardín Pumitas - imagen 2" class="max-w-full max-h-full object-cover w-full h-full">
                         <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
                             <p class="text-sm font-bold">Salas y actividades</p>
                             <p class="text-xs opacity-80">2 de 5</p>
@@ -252,7 +252,7 @@
 
                     <!-- Slide 3: jar02 -->
                     <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
-                        <img src="fotos/jar/jar2.jpeg" alt="Jardín Pumitas - imagen 3" class="max-w-full max-h-full object-cover w-full h-full">
+                        <img src="fotos/jar/jar02.jpeg" alt="Jardín Pumitas - imagen 3" class="max-w-full max-h-full object-cover w-full h-full">
                         <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
                             <p class="text-sm font-bold">Nuestros chicos</p>
                             <p class="text-xs opacity-80">3 de 5</p>
@@ -261,7 +261,7 @@
 
                     <!-- Slide 4: jar03 -->
                     <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
-                        <img src="fotos/jar/jar3.jpeg" alt="Jardín Pumitas - imagen 4" class="max-w-full max-h-full object-cover w-full h-full">
+                        <img src="fotos/jar/jar03.jpeg" alt="Jardín Pumitas - imagen 4" class="max-w-full max-h-full object-cover w-full h-full">
                         <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
                             <p class="text-sm font-bold">Educación y juego</p>
                             <p class="text-xs opacity-80">4 de 5</p>
@@ -270,7 +270,7 @@
 
                     <!-- Slide 5: jar04 -->
                     <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
-                        <img src="fotos/jar/jar4.jpeg" alt="Jardín Pumitas - imagen 5" class="max-w-full max-h-full object-cover w-full h-full">
+                        <img src="fotos/jar/jar04.jpeg" alt="Jardín Pumitas - imagen 5" class="max-w-full max-h-full object-cover w-full h-full">
                         <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
                             <p class="text-sm font-bold">Vida cotidiana</p>
                             <p class="text-xs opacity-80">5 de 5</p>
@@ -518,7 +518,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div>
                 <div class="flex items-center gap-3 mb-4">
-                    <img src="fotos/logo.png" alt="Pumas del Sur" class="w-11 h-11 rounded-2xl object-cover">
+                    <img src="fotos/logos/logo-footer.png" alt="Pumas del Sur" class="w-10 h-10 object-cover">
                     <div><span class="text-white font-extrabold text-sm block font-heading">Pumas del Sur</span><span class="text-gray-500 text-[10px] font-semibold uppercase tracking-wider">Asociación Civil</span></div>
                 </div>
                 <p class="text-sm text-gray-400 leading-relaxed">Centro de Ayuda Integral a la Niñez y Adolescencia. Lomas de Zamora, Buenos Aires.</p>
@@ -542,9 +542,9 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Contacto</h4>
                 <div class="space-y-2.5 text-sm text-gray-500">
-                    <p>Dirección editable</p>
-                    <p>Teléfono editable</p>
-                    <p>Email editable</p>
+                    <p>12 de Octubre 1874, Banfield</p>
+                    <p><a href="tel:+541120856105" class="hover:text-puma-coral transition-colors">11 2085-6105</a></p>
+                    <p><a href="mailto:info@pumasdelsur.org.ar" class="hover:text-puma-coral transition-colors break-all">info@pumasdelsur.org.ar</a></p>
                 </div>
             </div>
         </div>
@@ -562,11 +562,14 @@
 <script>
 // === Navbar scroll effect ===
 const navbar = document.getElementById('navbar');
+const navLogo = document.getElementById('nav-logo');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 80) {
         navbar.classList.add('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo-scrolled.png';
     } else {
         navbar.classList.remove('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo.png';
     }
 });
 

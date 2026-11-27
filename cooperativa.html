@@ -34,14 +34,14 @@
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; }
         h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; }
         .hero-bg {
             background: linear-gradient(135deg, rgba(30,39,46,0.80) 0%, rgba(30,39,46,0.45) 45%, rgba(42,157,143,0.15) 100%),
-            url('fotos/logo.png') center/cover no-repeat;
+            url('fotos/logos/logo.png') center/cover no-repeat;
         }
         @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
         @keyframes fadeInRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
@@ -94,6 +94,7 @@
         50%{transform:translate(-6px,-30px) scale(1.12) rotate(18deg)}}33%{transform:translate(-10px,-14px)}66%{transform:translate(7px,-22px)}}
         .childhood-bg{position:relative;overflow:hidden}
         </style>
+    <link href="assets/tv-dibujada.css" rel="stylesheet">
 </head>
 <body class="bg-white text-puma-dark antialiased overflow-x-hidden">
 
@@ -106,7 +107,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
         <a href="index.html" class="flex items-center gap-3">
             <div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
-                <img src="fotos/logo.png" alt="Pumas del Sur" class="w-20 h-20 rounded-2xl object-cover">
+                <img id="nav-logo" src="fotos/logos/logo.png" alt="Pumas del Sur" class="w-16 h-16 object-cover">
             </div>
             <div class="hidden sm:block">
                 <span class="nav-logo-text font-extrabold text-base leading-tight block font-heading text-white">Asociación Civil</span>
@@ -139,7 +140,7 @@
             </div>
             <a href="contacto.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Contacto</a>
             <a href="blog.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Blog</a>
-            <a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+            <a href="ayudanos.html" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
         </div>
         <button id="menu-toggle" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors">
             <div class="flex flex-col gap-1.5" id="hamburger">
@@ -164,7 +165,7 @@
             <a href="cooperativa.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Cooperativa</a>
             <a href="contacto.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Contacto</a>
             <a href="blog.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Blog</a>
-            <div class="mt-8"><a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
+            <div class="mt-8"><a href="ayudanos.html" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
         </div>
     </div>
 </nav>
@@ -206,6 +207,16 @@
             <div class="text-4xl mb-3">🛒</div>
             <h2 class="text-2xl font-black text-puma-dark font-heading mb-3">¿Querés probarlos?</h2>
             <p class="text-base text-puma-text leading-relaxed mb-6">Podés adquirirlos directamente en nuestra institución o hacer tu pedido a través de nuestros canales de comunicación de manera súper fácil. <strong>¡Tu compra transforma realidades!</strong></p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
+                <a href="tel:+541164705195" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-puma-coral border-2 border-puma-coral font-bold text-sm rounded-full hover:bg-puma-coral/10 transition-all shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    11 6470-5195
+                </a>
+                <a href="tel:+541133821175" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-puma-coral border-2 border-puma-coral font-bold text-sm rounded-full hover:bg-puma-coral/10 transition-all shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    11 3382-1175
+                </a>
+            </div>
             <a href="contacto.html" class="inline-flex items-center gap-2 px-8 py-4 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:-translate-y-0.5 uppercase tracking-wide">
                 Hacé tu pedido
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
@@ -213,25 +224,106 @@
         </div>
     </div>
 
-    <!-- PLACEHOLDER PENDIENTE: Fotos de la cooperativa y sus productos -->
+    <!-- CARRUSEL — 5 fotos de fotos/cooperativa/ (cop1.png a cop5.png) -->
     <div class="max-w-5xl mx-auto px-6 py-8 relative z-10">
         <div class="text-center mb-6">
             <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-2">Conocé nuestro trabajo</h2>
-            <p class="text-sm text-puma-muted">Próximamente: galería de fotos de la cooperativa y nuestros productos.</p>
+            <p class="text-sm text-puma-muted">Galería de fotos de la cooperativa y nuestros productos.</p>
         </div>
-        <div class="grid sm:grid-cols-2 gap-4">
-            <div class="rounded-2xl shadow-lg border-2 border-dashed border-gray-300 bg-puma-cream aspect-[4/3] flex items-center justify-center">
-                <div class="text-center">
-                    <svg class="w-12 h-12 text-gray-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <p class="text-sm text-puma-muted font-medium">Fotos pendientes</p>
+        <div class="relative">
+            <div id="cop-carousel" class="relative overflow-hidden rounded-3xl shadow-xl border border-gray-100">
+                <div id="cop-track" class="flex transition-transform duration-700 ease-out">
+                    <!-- Slide 1 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/cooperativa/cop1.png" alt="Cooperativa - imagen 1" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Nuestro trabajo</p>
+                            <p class="text-xs opacity-80">1 de 5</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/cooperativa/cop2.png" alt="Cooperativa - imagen 2" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Nuestros productos</p>
+                            <p class="text-xs opacity-80">2 de 5</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/cooperativa/cop3.png" alt="Cooperativa - imagen 3" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">En acción</p>
+                            <p class="text-xs opacity-80">3 de 5</p>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/cooperativa/cop4.png" alt="Cooperativa - imagen 4" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">El equipo</p>
+                            <p class="text-xs opacity-80">4 de 5</p>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="min-w-full relative aspect-[16/10] md:aspect-[16/9] flex items-center justify-center bg-puma-cream">
+                        <img src="fotos/cooperativa/cop5.png" alt="Cooperativa - imagen 5" class="max-w-full max-h-full object-cover w-full h-full">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-4 text-white">
+                            <p class="text-sm font-bold">Resultados</p>
+                            <p class="text-xs opacity-80">5 de 5</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Botones anterior/siguiente -->
+                <button id="cop-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-lg flex items-center justify-center hover:bg-white transition-all z-10" aria-label="Anterior">
+                    <svg class="w-5 h-5 text-puma-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button id="cop-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 backdrop-blur-sm shadow-lg flex items-center justify-center hover:bg-white transition-all z-10" aria-label="Siguiente">
+                    <svg class="w-5 h-5 text-puma-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                <!-- Indicadores (dots) -->
+                <div id="cop-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                    <button class="cop-dot w-2.5 h-2.5 rounded-full bg-white transition-all" data-index="0" aria-label="Ir a imagen 1"></button>
+                    <button class="cop-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="1" aria-label="Ir a imagen 2"></button>
+                    <button class="cop-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="2" aria-label="Ir a imagen 3"></button>
+                    <button class="cop-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="3" aria-label="Ir a imagen 4"></button>
+                    <button class="cop-dot w-2.5 h-2.5 rounded-full bg-white/50 transition-all" data-index="4" aria-label="Ir a imagen 5"></button>
                 </div>
             </div>
-            <div class="rounded-2xl shadow-lg border-2 border-dashed border-gray-300 bg-puma-cream aspect-[4/3] flex items-center justify-center">
-                <div class="text-center">
-                    <svg class="w-12 h-12 text-gray-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <p class="text-sm text-puma-muted font-medium">Fotos pendientes</p>
+        </div>
+    </div>
+    <!-- TELE DIBUJADA — videos de la cooperativa -->
+    <div class="max-w-3xl mx-auto px-6 mt-16 relative z-10 reveal">
+        <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-2 text-center">La cooperativa en video</h2>
+        <p class="text-base text-puma-muted mb-8 text-center">Conocé nuestro trabajo en movimiento</p>
+        <!-- TELE DIBUJADA — videos institucionales -->
+        <div class="tv-handdrawn-wrap">
+            <div id="tv-cooperativa" class="tv-handdrawn tv-gold">
+                <svg class="tv-antennas" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M48 58 Q 38 30, 22 8" stroke="#1e272e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <circle cx="22" cy="8" r="5" fill="#1e272e"/>
+  <path d="M72 58 Q 82 30, 98 8" stroke="#1e272e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <circle cx="98" cy="8" r="5" fill="#1e272e"/>
+</svg>
+                <div class="tv-label" aria-hidden="true">🛠️</div>
+                <div class="tv-screen">
+                    <!-- El JS inyecta aquí la miniatura (facade) del primer video -->
+                </div>
+                <div class="tv-channels">
+            <button class="tv-channel-btn active" data-video="REsmuTVigEo">Video 1</button>
+            <button class="tv-channel-btn" data-video="-OOoEyCsMAE">Video 2</button>
+            <button class="tv-channel-btn" data-video="DmRKqPq_A9s">Video 3</button>
+                </div>
+                <div class="tv-yt-link-wrap">
+                    <a class="tv-yt-link" href="https://www.youtube.com/watch?v=REsmuTVigEo" target="_blank" rel="noopener">↗ Ver en YouTube</a>
+                </div>
+                <div class="tv-knobs" aria-hidden="true">
+                    <div class="tv-knob"></div>
+                    <div class="tv-knob"></div>
+                    <div class="tv-knob"></div>
                 </div>
             </div>
+            <p class="text-center text-xs text-puma-muted mt-3" style="font-family:'Patrick Hand',cursive;font-size:14px;">Dibujada por los chicos de Pumas ✏️</p>
         </div>
     </div>
 
@@ -242,7 +334,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div>
                 <div class="flex items-center gap-3 mb-4">
-                    <img src="fotos/logo.png" alt="Pumas del Sur" class="w-11 h-11 rounded-2xl object-cover">
+                    <img src="fotos/logos/logo-footer.png" alt="Pumas del Sur" class="w-10 h-10 object-cover">
                     <div><span class="text-white font-extrabold text-sm block font-heading">Pumas del Sur</span><span class="text-gray-500 text-[10px] font-semibold uppercase tracking-wider">Asociación Civil</span></div>
                 </div>
                 <p class="text-sm text-gray-400 leading-relaxed">Centro de Ayuda Integral a la Niñez y Adolescencia. Lomas de Zamora, Buenos Aires.</p>
@@ -266,9 +358,9 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Contacto</h4>
                 <div class="space-y-2.5 text-sm text-gray-500">
-                    <p>Dirección editable</p>
-                    <p>Teléfono editable</p>
-                    <p>Email editable</p>
+                    <p>12 de Octubre 1874, Banfield</p>
+                    <p><a href="tel:+541120856105" class="hover:text-puma-coral transition-colors">11 2085-6105</a></p>
+                    <p><a href="mailto:info@pumasdelsur.org.ar" class="hover:text-puma-coral transition-colors break-all">info@pumasdelsur.org.ar</a></p>
                 </div>
             </div>
         </div>
@@ -286,11 +378,14 @@
 <script>
 // === Navbar scroll effect ===
 const navbar = document.getElementById('navbar');
+const navLogo = document.getElementById('nav-logo');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 80) {
         navbar.classList.add('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo-scrolled.png';
     } else {
         navbar.classList.remove('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo.png';
     }
 });
 
@@ -411,5 +506,56 @@ document.getElementById('donation-form')?.addEventListener('submit', function(e)
     alert('¡Gracias por tu intención de donar! Este es un formulario de demostración.');
 });
 </script>
+
+<!-- JS DEL CARRUSEL COOPERATIVA -->
+<script>
+(function() {
+    const track = document.getElementById('cop-track');
+    if (!track) return;
+    const slides = track.querySelectorAll('.min-w-full');
+    const total = slides.length;
+    const dots = document.querySelectorAll('.cop-dot');
+    const prevBtn = document.getElementById('cop-prev');
+    const nextBtn = document.getElementById('cop-next');
+    let current = 0;
+    let autoAdvanceInterval;
+
+    function goTo(idx) {
+        current = (idx + total) % total;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => {
+            d.classList.remove('bg-white', 'w-6');
+            d.classList.add(i === current ? 'bg-white' : 'bg-white/50');
+            if (i === current) d.classList.add('w-6');
+        });
+    }
+    function next() { goTo(current + 1); }
+    function prev() { goTo(current - 1); }
+    function startAutoAdvance() { autoAdvanceInterval = setInterval(next, 5000); }
+    function stopAutoAdvance() { clearInterval(autoAdvanceInterval); }
+
+    if (nextBtn) nextBtn.addEventListener('click', () => { next(); stopAutoAdvance(); startAutoAdvance(); });
+    if (prevBtn) prevBtn.addEventListener('click', () => { prev(); stopAutoAdvance(); startAutoAdvance(); });
+    dots.forEach((dot, i) => { dot.addEventListener('click', () => { goTo(i); stopAutoAdvance(); startAutoAdvance(); }); });
+
+    const carousel = document.getElementById('cop-carousel');
+    if (carousel) {
+        carousel.addEventListener('mouseenter', stopAutoAdvance);
+        carousel.addEventListener('mouseleave', startAutoAdvance);
+    }
+    let touchStartX = 0, touchEndX = 0;
+    if (carousel) {
+        carousel.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        carousel.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) { if (diff > 0) next(); else prev(); stopAutoAdvance(); startAutoAdvance(); }
+        }, { passive: true });
+    }
+    startAutoAdvance();
+})();
+</script>
+
+    <script src="assets/tv-dibujada.js"></script>
 </body>
 </html>

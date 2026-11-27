@@ -34,14 +34,14 @@
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; }
         body { font-family: 'Inter', sans-serif; }
         h1,h2,h3,h4,h5,h6 { font-family: 'Nunito', sans-serif; }
         .hero-bg {
             background: linear-gradient(135deg, rgba(30,39,46,0.80) 0%, rgba(30,39,46,0.45) 45%, rgba(42,157,143,0.15) 100%),
-            url('fotos/logo.png') center/cover no-repeat;
+            url('fotos/logos/logo.png') center/cover no-repeat;
         }
         @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
         @keyframes fadeInRight { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
@@ -94,6 +94,7 @@
         50%{transform:translate(-6px,-30px) scale(1.12) rotate(18deg)}}33%{transform:translate(-10px,-14px)}66%{transform:translate(7px,-22px)}}
         .childhood-bg{position:relative;overflow:hidden}
         </style>
+    <link href="assets/tv-dibujada.css" rel="stylesheet">
 </head>
 <body class="bg-white text-puma-dark antialiased overflow-x-hidden">
 
@@ -106,7 +107,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between">
         <a href="index.html" class="flex items-center gap-3">
             <div class="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg overflow-hidden">
-                <img src="fotos/logo.png" alt="Pumas del Sur" class="w-20 h-20 rounded-2xl object-cover">
+                <img id="nav-logo" src="fotos/logos/logo.png" alt="Pumas del Sur" class="w-16 h-16 object-cover">
             </div>
             <div class="hidden sm:block">
                 <span class="nav-logo-text font-extrabold text-base leading-tight block font-heading text-white">Asociación Civil</span>
@@ -139,7 +140,7 @@
             </div>
             <a href="contacto.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Contacto</a>
             <a href="blog.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Blog</a>
-            <a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+            <a href="ayudanos.html" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
         </div>
         <button id="menu-toggle" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors">
             <div class="flex flex-col gap-1.5" id="hamburger">
@@ -164,7 +165,7 @@
             <a href="cooperativa.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Cooperativa</a>
             <a href="contacto.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Contacto</a>
             <a href="blog.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Blog</a>
-            <div class="mt-8"><a href="https://link.mercadopago.com.ar/pumasdelsur" target="_blank" rel="noopener" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
+            <div class="mt-8"><a href="ayudanos.html" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
         </div>
     </div>
 </nav>
@@ -188,14 +189,15 @@
         </div>
     </div>
 
-    <!-- Galería histórica (placeholder con 2 imágenes) -->
+    <!-- Galería histórica — 2 imágenes de fotos/historia/ (his1, his2) -->
+    <!-- Galería histórica — 2 imágenes de fotos/historia/ (his1, his2) -->
     <div class="max-w-5xl mx-auto px-6 py-8 relative z-10">
         <div class="grid sm:grid-cols-2 gap-4 mb-10">
-            <div class="rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-puma-cream border border-gray-100">
-                <img src="fotos/foto-1.jpeg" alt="Foto histórica 1" class="w-full h-full object-cover">
+            <div class="rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-puma-cream border border-gray-100 group">
+                <img src="fotos/historia/his1.png" alt="Foto histórica 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
-            <div class="rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-puma-cream border border-gray-100">
-                <img src="fotos/foto-2.jpeg" alt="Foto histórica 2" class="w-full h-full object-cover">
+            <div class="rounded-2xl overflow-hidden shadow-lg aspect-[4/3] bg-puma-cream border border-gray-100 group">
+                <img src="fotos/historia/his2.jpeg" alt="Foto histórica 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
         </div>
     </div>
@@ -213,6 +215,40 @@
             <p class="text-lg md:text-xl text-puma-text leading-relaxed font-medium">Más de <strong class="text-puma-coral font-black">400 niños y jóvenes</strong> que participan hoy de las actividades de Pumas del Sur, y más de <strong class="text-puma-gold font-black">50 personas</strong> dedican diariamente parte de sus vidas a la atención de sus necesidades.</p>
         </div>
     </div>
+    <!-- TELE DIBUJADA — videos de la historia -->
+    <div class="max-w-3xl mx-auto px-6 mt-16 reveal">
+        <h2 class="text-2xl md:text-3xl font-black text-puma-dark font-heading mb-2 text-center">Nuestra historia en imágenes</h2>
+        <p class="text-base text-puma-muted mb-8 text-center">Mirá estos videos que recorren nuestra trayectoria</p>
+        <!-- TELE DIBUJADA — videos institucionales -->
+        <div class="tv-handdrawn-wrap">
+            <div id="tv-historia" class="tv-handdrawn tv-teal">
+                <svg class="tv-antennas" viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M48 58 Q 38 30, 22 8" stroke="#1e272e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <circle cx="22" cy="8" r="5" fill="#1e272e"/>
+  <path d="M72 58 Q 82 30, 98 8" stroke="#1e272e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <circle cx="98" cy="8" r="5" fill="#1e272e"/>
+</svg>
+                <div class="tv-label" aria-hidden="true">🎥</div>
+                <div class="tv-screen">
+                    <!-- El JS inyecta aquí la miniatura (facade) del primer video -->
+                </div>
+                <div class="tv-channels">
+            <button class="tv-channel-btn active" data-video="Ttx99VYtTaw">Documental</button>
+            <button class="tv-channel-btn" data-video="lytpcCdZNDw">Breve</button>
+            <button class="tv-channel-btn" data-video="wpRbJxXas9E">Historia completa</button>
+                </div>
+                <div class="tv-yt-link-wrap">
+                    <a class="tv-yt-link" href="https://www.youtube.com/watch?v=Ttx99VYtTaw" target="_blank" rel="noopener">↗ Ver en YouTube</a>
+                </div>
+                <div class="tv-knobs" aria-hidden="true">
+                    <div class="tv-knob"></div>
+                    <div class="tv-knob"></div>
+                    <div class="tv-knob"></div>
+                </div>
+            </div>
+            <p class="text-center text-xs text-puma-muted mt-3" style="font-family:'Patrick Hand',cursive;font-size:14px;">Dibujada por los chicos de Pumas ✏️</p>
+        </div>
+    </div>
 
 </section>
 <!-- FOOTER -->
@@ -221,7 +257,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div>
                 <div class="flex items-center gap-3 mb-4">
-                    <img src="fotos/logo.png" alt="Pumas del Sur" class="w-11 h-11 rounded-2xl object-cover">
+                    <img src="fotos/logos/logo-footer.png" alt="Pumas del Sur" class="w-10 h-10 object-cover">
                     <div><span class="text-white font-extrabold text-sm block font-heading">Pumas del Sur</span><span class="text-gray-500 text-[10px] font-semibold uppercase tracking-wider">Asociación Civil</span></div>
                 </div>
                 <p class="text-sm text-gray-400 leading-relaxed">Centro de Ayuda Integral a la Niñez y Adolescencia. Lomas de Zamora, Buenos Aires.</p>
@@ -245,9 +281,9 @@
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">Contacto</h4>
                 <div class="space-y-2.5 text-sm text-gray-500">
-                    <p>Dirección editable</p>
-                    <p>Teléfono editable</p>
-                    <p>Email editable</p>
+                    <p>12 de Octubre 1874, Banfield</p>
+                    <p><a href="tel:+541120856105" class="hover:text-puma-coral transition-colors">11 2085-6105</a></p>
+                    <p><a href="mailto:info@pumasdelsur.org.ar" class="hover:text-puma-coral transition-colors break-all">info@pumasdelsur.org.ar</a></p>
                 </div>
             </div>
         </div>
@@ -265,11 +301,14 @@
 <script>
 // === Navbar scroll effect ===
 const navbar = document.getElementById('navbar');
+const navLogo = document.getElementById('nav-logo');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 80) {
         navbar.classList.add('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo-scrolled.png';
     } else {
         navbar.classList.remove('nav-scrolled');
+        if (navLogo) navLogo.src = 'fotos/logos/logo.png';
     }
 });
 
@@ -390,5 +429,6 @@ document.getElementById('donation-form')?.addEventListener('submit', function(e)
     alert('¡Gracias por tu intención de donar! Este es un formulario de demostración.');
 });
 </script>
+    <script src="assets/tv-dibujada.js"></script>
 </body>
 </html>
