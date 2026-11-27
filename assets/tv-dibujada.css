@@ -1,6 +1,10 @@
 /* ============================================================
    TELES DIBUJADAS — estilo "hecho por chicos"
    Compartido por index.html, historia.html y cooperativa.html
+
+   Patrón "facade": se muestra la miniatura del video (siempre carga)
+   con un botón ▶. Al hacer clic, se carga el iframe de YouTube.
+   Así se evita el error 153 y la tele nunca queda en blanco.
    ============================================================ */
 
 /* Tipografía manuscrita para los textos de la tele */
@@ -38,7 +42,7 @@
   pointer-events: none;
 }
 
-/* Pantalla (donde va el video) */
+/* Pantalla (donde va el video / la miniatura) */
 .tv-screen {
   position: relative;
   width: 100%;
@@ -54,6 +58,94 @@
   height: 100%;
   border: 0;
   display: block;
+}
+
+/* FACADE: capa con la miniatura + botón play */
+.tv-facade {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: #000;
+}
+.tv-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tv-facade::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 40%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  pointer-events: none;
+}
+.tv-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(231, 111, 81, 0.95);
+  border: 4px solid #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.2s ease, background 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+.tv-play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: rgba(231, 111, 81, 1);
+}
+.tv-play-btn svg {
+  width: 32px;
+  height: 32px;
+  fill: #fff;
+  margin-left: 4px;
+}
+
+/* Etiqueta del título del video encima de la miniatura */
+.tv-facade-label {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  right: 10px;
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Link "Ver en YouTube" — respaldo siempre disponible */
+.tv-yt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  font-size: 13px;
+  color: #1e272e;
+  text-decoration: none;
+  border: 2px dashed #1e272e;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  transition: background 0.2s ease;
+}
+.tv-yt-link:hover {
+  background: #fff;
+}
+.tv-yt-link-wrap {
+  text-align: center;
+  margin-top: 8px;
 }
 
 /* Etiqueta arriba de la pantalla (canal / nombre) */
@@ -150,6 +242,60 @@
   border-radius: 2px;
 }
 
+/* ===== Variante COMPACTA (para columnas angostas, ej: widgets del index) ===== */
+.tv-compact {
+  max-width: 100%;
+  padding: 18px 16px 14px;
+  transform: rotate(-0.4deg);
+}
+.tv-compact .tv-antennas {
+  top: -40px;
+  width: 90px;
+  height: 48px;
+}
+.tv-compact .tv-label {
+  width: 40px;
+  height: 40px;
+  font-size: 17px;
+}
+.tv-compact .tv-channels {
+  gap: 6px;
+  margin-top: 14px;
+}
+.tv-compact .tv-channel-btn {
+  font-size: 13px;
+  padding: 6px 11px;
+  box-shadow: 2px 2px 0 rgba(30, 39, 46, 0.15);
+}
+.tv-compact .tv-knobs {
+  gap: 10px;
+  margin-top: 10px;
+}
+.tv-compact .tv-knob {
+  width: 16px;
+  height: 16px;
+}
+.tv-compact .tv-yt-link {
+  font-size: 11px;
+  padding: 3px 8px;
+}
+.tv-compact .tv-facade-label {
+  font-size: 13px;
+  bottom: 6px;
+}
+.tv-compact .tv-play-btn {
+  width: 52px;
+  height: 52px;
+  border-width: 3px;
+}
+.tv-compact .tv-play-btn svg {
+  width: 22px;
+  height: 22px;
+}
+.tv-handdrawn-wrap > p {
+  display: none;
+}
+
 /* ===== Variantes de color (una por página) ===== */
 
 /* Tele CORAL (index — personalidades) */
@@ -201,7 +347,7 @@
   border-color: #c89930;
 }
 
-/* Responsive: en pantallas chicas achicar un poco */
+/* Responsive */
 @media (max-width: 640px) {
   .tv-handdrawn {
     padding: 22px 18px 18px;
@@ -209,4 +355,6 @@
   .tv-title { font-size: 22px; }
   .tv-channel-btn { font-size: 14px; padding: 7px 12px; }
   .tv-label { width: 44px; height: 44px; font-size: 18px; }
+  .tv-play-btn { width: 60px; height: 60px; }
+  .tv-play-btn svg { width: 26px; height: 26px; }
 }
