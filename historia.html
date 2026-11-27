@@ -93,8 +93,22 @@
         30%{transform:translate(12px,-20px) rotate(10deg)}60%{transform:translate(-8px,-35px) rotate(-15deg)}}
         50%{transform:translate(-6px,-30px) scale(1.12) rotate(18deg)}}33%{transform:translate(-10px,-14px)}66%{transform:translate(7px,-22px)}}
         .childhood-bg{position:relative;overflow:hidden}
-        </style>
+        
+        /* === Arreglo mobile: nav oscuro siempre en pantallas chicas === */
+        @media (max-width: 1023px) {
+            #navbar { background: rgba(30, 39, 46, 0.98) !important; backdrop-filter: blur(8px); }
+            #navbar .nav-logo-text { color: #fff !important; }
+            #navbar .nav-logo-sub { color: rgba(255,255,255,0.6) !important; }
+            #navbar .nav-link { color: rgba(255,255,255,0.9) !important; }
+            #navbar #hamburger span { background: #fff !important; }
+            /* El menú móvil tapa todo, incluido el botón toggle: lo dejamos encima */
+            #mobile-menu { z-index: 60; }
+            #menu-toggle { position: fixed; top: 18px; right: 16px; z-index: 70; }
+        }
+</style>
     <link href="assets/tv-dibujada.css" rel="stylesheet">
+    <link href="assets/traductor.css" rel="stylesheet">
+    <link href="assets/asistente-lumi.css" rel="stylesheet">
 </head>
 <body class="bg-white text-puma-dark antialiased overflow-x-hidden">
 
@@ -140,7 +154,7 @@
             </div>
             <a href="contacto.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Contacto</a>
             <a href="blog.html" class="nav-link text-sm font-semibold text-white/90 hover:text-puma-gold transition-colors">Blog</a>
-            <a href="ayudanos.html" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
+            <div class="gt-selector hidden lg:inline-flex"></div> <a href="ayudanos.html" class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 bg-puma-coral text-white font-extrabold text-sm rounded-full hover:bg-puma-coral-dark transition-all duration-300 shadow-lg shadow-puma-coral/30 hover:shadow-puma-coral/50 hover:-translate-y-0.5 uppercase tracking-wide">Sumate hoy<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></a>
         </div>
         <button id="menu-toggle" class="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors">
             <div class="flex flex-col gap-1.5" id="hamburger">
@@ -150,7 +164,7 @@
             </div>
         </button>
     </div>
-    <div id="mobile-menu" class="lg:hidden fixed inset-0 top-0 bg-puma-dark -translate-x-full transition-transform duration-500 ease-out z-40">
+    <div id="mobile-menu" class="lg:hidden fixed inset-0 top-0 bg-puma-dark -translate-x-full transition-transform duration-500 ease-out z-[60]">
         <div class="flex flex-col h-full pt-24 px-8 gap-1 overflow-y-auto">
             <a href="index.html" class="mobile-link text-lg font-extrabold text-puma-coral py-3 border-b border-white/10 font-heading">Inicio</a>
             <p class="text-xs font-bold uppercase tracking-wider text-white/40 mt-4 mb-2">Quiénes Somos</p>
@@ -165,6 +179,7 @@
             <a href="cooperativa.html" class="mobile-link text-base text-white/80 py-2.5 pl-4 hover:text-puma-coral transition-colors">Cooperativa</a>
             <a href="contacto.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Contacto</a>
             <a href="blog.html" class="mobile-link text-lg font-bold text-white py-3 border-b border-white/10 hover:text-puma-coral transition-colors font-heading">Blog</a>
+            <div class="gt-selector lg:hidden"></div>
             <div class="mt-8"><a href="ayudanos.html" class="mobile-link inline-flex items-center justify-center gap-2 w-full px-6 py-4 bg-puma-coral text-white font-extrabold rounded-full text-center uppercase tracking-wide shadow-lg shadow-puma-coral/30">Sumate hoy</a></div>
         </div>
     </div>
@@ -318,6 +333,29 @@ const mobileMenu = document.getElementById('mobile-menu');
 const hamburger = document.getElementById('hamburger');
 let menuOpen = false;
 
+// Función auxiliar: bloquear/desbloquear scroll del body en móvil
+// (técnica position:fixed — funciona en iOS Safari, Opera móvil, Chrome móvil)
+let savedScrollY = 0;
+function lockBodyScroll() {
+    savedScrollY = window.scrollY;
+    document.body.style.position = 'fixed';
+    document.body.style.top = '-' + savedScrollY + 'px';
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    document.body.style.overflow = 'hidden';
+}
+function unlockBodyScroll() {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.body.style.overflow = '';
+    // Restaurar la posición de scroll
+    window.scrollTo(0, savedScrollY);
+}
+
 menuToggle.addEventListener('click', () => {
     menuOpen = !menuOpen;
     if (menuOpen) {
@@ -326,12 +364,14 @@ menuToggle.addEventListener('click', () => {
         hamburger.children[1].style.opacity = '0';
         hamburger.children[2].style.transform = 'rotate(-45deg) translateY(-6px)';
         hamburger.children[2].style.width = '1.5rem';
+        lockBodyScroll();
     } else {
         mobileMenu.style.transform = '';
         hamburger.children[0].style.transform = '';
         hamburger.children[1].style.opacity = '';
         hamburger.children[2].style.transform = '';
         hamburger.children[2].style.width = '';
+        unlockBodyScroll();
     }
 });
 
@@ -344,6 +384,7 @@ document.querySelectorAll('.mobile-link').forEach(link => {
         hamburger.children[1].style.opacity = '';
         hamburger.children[2].style.transform = '';
         hamburger.children[2].style.width = '';
+        unlockBodyScroll();
     });
 });
 
@@ -430,5 +471,7 @@ document.getElementById('donation-form')?.addEventListener('submit', function(e)
 });
 </script>
     <script src="assets/tv-dibujada.js"></script>
+    <script src="assets/traductor.js"></script>
+    <script src="assets/asistente-lumi.js"></script>
 </body>
 </html>

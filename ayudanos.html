@@ -96,7 +96,12 @@
         30%{transform:translate(12px,-20px) rotate(10deg)}60%{transform:translate(-8px,-35px) rotate(-15deg)}}
         50%{transform:translate(-6px,-30px) scale(1.12) rotate(18deg)}}33%{transform:translate(-10px,-14px)}66%{transform:translate(7px,-22px)}}
         .childhood-bg{position:relative;overflow:hidden}
+        /* Miniatura de tarjeta con imagen faltante: placeholder suave */
+        .img-missing { background: repeating-linear-gradient(45deg, #f5f5f5, #f5f5f5 8px, #efefef 8px, #efefef 16px) !important; display:flex; align-items:center; justify-content:center; }
+        .img-missing img { display:none; }
+        .img-missing::after { content:"📷"; font-size:2rem; opacity:0.4; }
         </style>
+    <link href="assets/asistente-lumi.css" rel="stylesheet">
 </head>
 <body class="bg-white text-puma-dark antialiased overflow-x-hidden">
 <!-- NAVBAR -->
@@ -228,16 +233,11 @@
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M14.060 4.04l4.888 1.094 2.052 5.367-3.218 3.498c.061 1.343-.061 2.687-.367 4.03l-2.296 1.219-3.95-2.072v-2.953l2.296-2.5-3.218-1.281-1.404-1.282-2.296-.366.918-1.281 3.524-1.531zM12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0z"/></svg>
                     Donar con Mercado Pago
                 </a>
-                <!-- PLACEHOLDER PENDIENTE: Fotos de donaciones -->
-                <div class="mt-5 grid grid-cols-2 gap-2">
-                    <div class="rounded-xl border-2 border-dashed border-gray-300 aspect-square bg-gray-50 flex items-center justify-center">
-                        <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    </div>
-                    <div class="rounded-xl border-2 border-dashed border-gray-300 aspect-square bg-gray-50 flex items-center justify-center">
-                        <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    </div>
+                <!-- Miniatura de los chicos -->
+                <div class="mt-5 rounded-xl overflow-hidden border border-puma-gold/30 aspect-[4/3] bg-puma-gold-light shadow-sm">
+                    <img src="fotos/icon/don01.jpg" alt="Chicos de Pumas del Sur" class="w-full h-full object-cover" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
                 </div>
-                <p class="text-xs text-puma-muted italic mt-2">Fotos pendientes de carga</p>
+                <p class="text-xs text-puma-muted italic mt-2">Tu aporte llega directo a los chicos</p>
             </div>
 
             <!-- VOLUNTARIADO -->
@@ -247,16 +247,11 @@
                 </div>
                 <h3 class="text-xl font-extrabold text-puma-dark mb-2 font-heading">Voluntariado</h3>
                 <p class="text-sm text-puma-muted leading-relaxed">Súmate como voluntario y forma parte del equipo que hace posible Pumas del Sur. Aportá tu tiempo, tus conocimientos y tu energía. Es una <strong>experiencia transformadora</strong>, tanto para los chicos como para vos. Necesitamos personas comprometidas que quieran dejar su huella.</p>
-                <!-- PLACEHOLDER PENDIENTE: Fotos de voluntarios en acción -->
-                <div class="mt-5 grid grid-cols-2 gap-2">
-                    <div class="rounded-xl border-2 border-dashed border-gray-300 aspect-square bg-gray-50 flex items-center justify-center">
-                        <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    </div>
-                    <div class="rounded-xl border-2 border-dashed border-gray-300 aspect-square bg-gray-50 flex items-center justify-center">
-                        <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    </div>
+                <!-- Miniatura de voluntarios en acción -->
+                <div class="mt-5 rounded-xl overflow-hidden border border-puma-teal/30 aspect-[4/3] bg-puma-teal/5 shadow-sm">
+                    <img src="fotos/icon/vol02.jpg" alt="Voluntarios de Pumas del Sur" class="w-full h-full object-cover" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
                 </div>
-                <p class="text-xs text-puma-muted italic mt-2">Fotos pendientes de carga</p>
+                <p class="text-xs text-puma-muted italic mt-2">Voluntarios dejando su huella</p>
             </div>
 
             <!-- INSUMOS -->
@@ -272,27 +267,21 @@
                     <li class="flex items-start gap-2"><span class="text-puma-coral">●</span> <span><strong>Materiales didácticos y educativos.</strong></span></li>
                     <li class="flex items-start gap-2"><span class="text-puma-coral">●</span> <span><strong>Ropa en excelente estado.</strong></span></li>
                 </ul>
-                <!-- PLACEHOLDER PENDIENTE: Fotos de insumos donados -->
-                <div class="mt-5 grid grid-cols-2 gap-2">
-                    <div class="rounded-xl border-2 border-dashed border-gray-300 aspect-square bg-gray-50 flex items-center justify-center">
-                        <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                    </div>
-                    <div class="rounded-xl border-2 border-dashed border-gray-300 aspect-square bg-gray-50 flex items-center justify-center">
-                        <svg class="w-8 h-8 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
-                    </div>
+                <!-- Miniatura de insumos donados -->
+                <div class="mt-5 rounded-xl overflow-hidden border border-puma-coral/30 aspect-[4/3] bg-puma-coral/5 shadow-sm">
+                    <img src="fotos/icon/ins03.jpg" alt="Insumos donados a Pumas del Sur" class="w-full h-full object-cover" loading="lazy" onerror="this.parentElement.classList.add('img-missing')">
                 </div>
-                <p class="text-xs text-puma-muted italic mt-2">Fotos pendientes de carga</p>
+                <p class="text-xs text-puma-muted italic mt-2">Cada aporte suma</p>
             </div>
         </div>
     </div>
         <div class="bg-puma-light rounded-3xl p-8 md:p-12 border border-gray-100 reveal">
-            <h2 class="text-2xl font-black text-puma-dark mb-4 font-heading">Datos bancarios</h2>
-            <p class="text-puma-muted text-sm mb-6">Contenido editable desde WordPress (datos de la cuenta bancaria para transferencias/depósitos).</p>
+            <h2 class="text-2xl font-black text-puma-dark mb-4 font-heading">Datos para transferir</h2>
+            <p class="text-puma-muted text-sm mb-6">Transferencia o depósito vía Mercado Pago (también podés usar el botón "Donar con Mercado Pago" de arriba).</p>
             <div class="grid sm:grid-cols-2 gap-4">
-                <div class="bg-white rounded-2xl p-4 border border-gray-100"><p class="text-xs font-bold text-puma-muted uppercase tracking-wider mb-1">Banco</p><p class="font-bold text-puma-dark">—</p></div>
-                <div class="bg-white rounded-2xl p-4 border border-gray-100"><p class="text-xs font-bold text-puma-muted uppercase tracking-wider mb-1">Cuenta</p><p class="font-bold text-puma-dark">—</p></div>
-                <div class="bg-white rounded-2xl p-4 border border-gray-100"><p class="text-xs font-bold text-puma-muted uppercase tracking-wider mb-1">CBU</p><p class="font-bold text-puma-dark font-mono text-sm">—</p></div>
-                <div class="bg-white rounded-2xl p-4 border border-gray-100"><p class="text-xs font-bold text-puma-muted uppercase tracking-wider mb-1">Alias</p><p class="font-bold text-puma-dark font-mono text-sm">—</p></div>
+                <div class="bg-white rounded-2xl p-4 border border-gray-100"><p class="text-xs font-bold text-puma-muted uppercase tracking-wider mb-1">Cuenta</p><p class="font-bold text-puma-dark">Mercado Pago</p></div>
+                <div class="bg-white rounded-2xl p-4 border border-gray-100"><p class="text-xs font-bold text-puma-muted uppercase tracking-wider mb-1">CVU</p><p class="font-bold text-puma-dark font-mono text-sm break-all">0000003100081671584871</p></div>
+                <div class="bg-white rounded-2xl p-4 border border-gray-100"><p class="text-xs font-bold text-puma-muted uppercase tracking-wider mb-1">Alias</p><p class="font-bold text-puma-dark font-mono text-sm">pumasdelsur</p></div>
             </div>
 
         <!-- FORMULARIO: DONÁ MENSUALMENTE -->
@@ -655,5 +644,6 @@ donationForm?.addEventListener('submit', function(e) {
     }, 900);
 });
 </script>
+    <script src="assets/asistente-lumi.js"></script>
 </body>
 </html>
